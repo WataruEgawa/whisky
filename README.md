@@ -28,7 +28,7 @@ supabase/           テーブル定義（migrations/）と銘柄データ（seed
 
 ## Supabase
 
-ワイン・日本酒アプリと同じ Supabase プロジェクト「drinks」（`https://kpspqsbavpdiycegfyjw.supabase.co`）に、別テーブル `whisky_brands` を置く。誰でも読めるが API からは書き込めない（RLS）。公開キー（`sb_publishable_...`）は `js/config.js` にあり、ブラウザに渡る前提のもの。secret キーや service_role キーは置かない。
+ワイン・日本酒アプリと同じ Supabase プロジェクト「drinks」（`https://kpspqsbavpdiycegfyjw.supabase.co`）に、別テーブル `whisky_brands` を置いている（2026-12-12 作成・156銘柄投入済み）。誰でも読めるが API からは書き込めない（RLS）。公開キー（`sb_publishable_...`）は `js/config.js` にあり、ブラウザに渡る前提のもの。secret キーや service_role キーは置かない。
 
 銘柄を足す・直すとき：
 

@@ -1,4 +1,5 @@
--- Whisky catalog for the stamp rally. Lives in the same Supabase project as wine_brands and sake_brands.
+-- Whisky catalog for the stamp rally. Lives in the same Supabase project ("drinks") as wine_brands and sake_brands.
+-- Applied to the project on 2026-12-12 as migration create_whisky_brands; seeded from supabase/seed/whisky_brands.sql (156 brands).
 create extension if not exists pg_trgm with schema extensions;
 
 create table public.whisky_brands (
