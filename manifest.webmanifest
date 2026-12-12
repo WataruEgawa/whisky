@@ -1,0 +1,16 @@
+{
+  "name": "ウイスキーのアトリエ",
+  "short_name": "ウイスキー",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1e3cb",
+  "theme_color": "#3a281c",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
