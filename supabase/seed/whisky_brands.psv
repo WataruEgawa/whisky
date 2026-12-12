@@ -1,0 +1,158 @@
+# name|name_en|producer|country|area|region|type|styles(,)|description
+# type: single_malt blended_malt blended grain pot_still bourbon rye tennessee american. area: data/geo.js の産地ID（空欄は地図の産地なし）
+ザ・マッカラン 12年 シェリーオーク|The Macallan 12 Years Old Sherry Oak|ザ・マッカラン蒸溜所|scotland|speyside|クレイゲラキ|single_malt|シェリー樽|シェリー樽熟成で知られるスペイサイドの代表格。小ぶりな蒸溜器による厚みのある酒質。
+グレンフィディック 12年|Glenfiddich 12|グレンフィディック蒸溜所|scotland|speyside|ダフタウン|single_malt|バーボン樽,シェリー樽|1887年創業。シングルモルトを世界に広めた先駆者。洋梨のような爽やかな果実香。
+ザ・グレンリベット 12年|The Glenlivet 12|ザ・グレンリベット蒸溜所|scotland|speyside|リベット渓谷|single_malt|バーボン樽|1824年に政府の蒸溜免許を受けた蒸溜所。華やかでフルーティ。
+グレンファークラス 15年|Glenfarclas 15|グレンファークラス蒸溜所|scotland|speyside|バリンダロッホ|single_malt|シェリー樽|家族経営を続ける蒸溜所。直火蒸溜とシェリー樽熟成による濃厚な味わい。
+アベラワー 12年|Aberlour 12|アベラワー蒸溜所|scotland|speyside|アベラワー|single_malt|シェリー樽,バーボン樽|シェリー樽とバーボン樽の原酒を組み合わせた、甘くスパイシーなモルト。
+クラガンモア 12年|Cragganmore 12|クラガンモア蒸溜所|scotland|speyside|バリンダロッホ|single_malt||クラシックモルトシリーズのスペイサイド代表。複雑で穏やかな香り。
+ザ・バルヴェニー 12年 ダブルウッド|The Balvenie DoubleWood 12|ザ・バルヴェニー蒸溜所|scotland|speyside|ダフタウン|single_malt|バーボン樽,シェリー樽|フロアモルティングを今も続ける蒸溜所。バーボン樽で熟成後、シェリー樽で仕上げる。
+ストラスアイラ 12年|Strathisla 12|ストラスアイラ蒸溜所|scotland|speyside|キース|single_malt||1786年創業。シーバスリーガルの核となるモルト。
+カードゥ 12年|Cardhu 12|カードゥ蒸溜所|scotland|speyside|ノッカンドゥ|single_malt||ジョニーウォーカーの心臓部とされるモルト。軽やかで甘い。
+グレングラント 10年|Glen Grant 10|グレングラント蒸溜所|scotland|speyside|ローセス|single_malt||背の高い蒸溜器と精溜器（ピュリファイアー）による、軽やかで澄んだ酒質。
+ベンリアック ザ・オリジナル10|BenRiach The Original Ten|ベンリアック蒸溜所|scotland|speyside|エルギン|single_malt|バーボン樽,シェリー樽|ノンピートとピーテッドの両方を造るスペイサイドの蒸溜所。
+モートラック 12年|Mortlach 12|モートラック蒸溜所|scotland|speyside|ダフタウン|single_malt|シェリー樽|独特の複雑な蒸溜工程による肉厚な酒質から「ダフタウンの野獣」と呼ばれる。
+グレンアラヒー 12年|GlenAllachie 12|グレンアラヒー蒸溜所|scotland|speyside|アベラワー|single_malt|シェリー樽|2017年に名ブレンダーのビリー・ウォーカーらが取得し、評価を高めた。
+タムデュー 12年|Tamdhu 12|タムデュー蒸溜所|scotland|speyside|ノッカンドゥ|single_malt|シェリー樽|シェリー樽熟成にこだわるスペイサイドの蒸溜所。
+グレンマレイ 12年|Glen Moray 12|グレンマレイ蒸溜所|scotland|speyside|エルギン|single_malt|バーボン樽|手頃で穏やかな、入門に向くスペイサイドモルト。
+クライゲラキ 13年|Craigellachie 13|クライゲラキ蒸溜所|scotland|speyside|クレイゲラキ|single_malt||伝統的なワームタブ（虫桶）式冷却器による、重厚で個性的な酒質。
+ベンロマック 10年|Benromach 10|ベンロマック蒸溜所|scotland|speyside|フォレス|single_malt|ライトピート,シェリー樽|ほのかなピートを効かせた、かつてのスペイサイドらしい味わいを目指す。
+グレンモーレンジィ オリジナル|Glenmorangie The Original|グレンモーレンジィ蒸溜所|scotland|highlands|テイン|single_malt|バーボン樽|スコットランド屈指の背の高い蒸溜器による、軽やかで華やかな酒質。
+ダルモア 12年|The Dalmore 12|ダルモア蒸溜所|scotland|highlands|アルネス|single_malt|バーボン樽,シェリー樽|牡鹿の紋章で知られる。シェリー樽由来の濃厚な甘み。
+オーバン 14年|Oban 14|オーバン蒸溜所|scotland|highlands|オーバン|single_malt||西海岸の港町にある小さな蒸溜所。クラシックモルトの一つ。
+ダルウィニー 15年|Dalwhinnie 15|ダルウィニー蒸溜所|scotland|highlands|ダルウィニー|single_malt||スコットランドで最も標高の高い部類の蒸溜所。ヘザーハニーのような甘さ。
+クライヌリッシュ 14年|Clynelish 14|クライヌリッシュ蒸溜所|scotland|highlands|ブローラ|single_malt||ワクシー（蝋のよう）と評される独特の質感を持つ北ハイランドのモルト。
+アバフェルディ 12年|Aberfeldy 12|アバフェルディ蒸溜所|scotland|highlands|パースシャー|single_malt||デュワーズの核となるモルト。蜂蜜のような甘さ。
+グレンドロナック 12年|GlenDronach 12|グレンドロナック蒸溜所|scotland|highlands|フォーグ|single_malt|シェリー樽|シェリー樽熟成による濃厚でリッチなスタイル。
+オールドプルトニー 12年|Old Pulteney 12|プルトニー蒸溜所|scotland|highlands|ウィック|single_malt|バーボン樽|北の港町ウィックの蒸溜所。潮の香りを感じる「海のモルト」。
+エドラダワー 10年|Edradour 10|エドラダワー蒸溜所|scotland|highlands|ピトロッホリー|single_malt|シェリー樽|スコットランドで最小級の伝統的な蒸溜所の一つ。
+グレンゴイン 12年|Glengoyne 12|グレンゴイン蒸溜所|scotland|highlands|キラーン|single_malt|シェリー樽|ピートを焚かずに乾燥させた麦芽と、ゆっくりした蒸溜が特徴。
+ディーンストン 12年|Deanston 12|ディーンストン蒸溜所|scotland|highlands|ドゥーン|single_malt|バーボン樽|18世紀の綿紡績工場を改装した蒸溜所。
+ロイヤルロッホナガー 12年|Royal Lochnagar 12|ロイヤルロッホナガー蒸溜所|scotland|highlands|バルモラル|single_malt||ヴィクトリア女王の訪問を機に王室御用達となった蒸溜所。
+トマーティン 12年|Tomatin 12|トマーティン蒸溜所|scotland|highlands|トマーティン|single_malt|バーボン樽,シェリー樽|かつてスコットランド最大級の生産能力を誇った蒸溜所。
+アードモア レガシー|Ardmore Legacy|アードモア蒸溜所|scotland|highlands|ケネスモント|single_malt|ピーテッド|ハイランドでは珍しいピーテッドモルト。ティーチャーズの核となる原酒。
+フェッターケアン 12年|Fettercairn 12|フェッターケアン蒸溜所|scotland|highlands|フェッターケアン|single_malt||蒸溜器の首に冷水を流す独特の冷却リングで、軽やかな酒質を生む。
+オーヘントッシャン 12年|Auchentoshan 12|オーヘントッシャン蒸溜所|scotland|lowlands|グラスゴー近郊|single_malt|バーボン樽,シェリー樽|すべての原酒を3回蒸溜する、軽やかでなめらかなローランドモルト。
+グレンキンチー 12年|Glenkinchie 12|グレンキンチー蒸溜所|scotland|lowlands|エディンバラ近郊|single_malt||クラシックモルトのローランド代表。花のような軽やかさ。
+ブラッドノック 10年|Bladnoch 10|ブラッドノック蒸溜所|scotland|lowlands|ウィグタウン|single_malt|バーボン樽|スコットランド最南端の蒸溜所の一つ。
+キングスバーンズ ドリーム・トゥ・ドラム|Kingsbarns Dream to Dram|キングスバーンズ蒸溜所|scotland|lowlands|ファイフ|single_malt|バーボン樽|2014年創業。ファイフ産の大麦を使った、フルーティで軽やかなモルト。
+ヘイグクラブ|Haig Club|キャメロンブリッジ蒸溜所|scotland|lowlands|ファイフ|grain|バーボン樽|大規模なグレーン蒸溜所の原酒を使ったシングルグレーン。
+ラフロイグ 10年|Laphroaig 10|ラフロイグ蒸溜所|scotland|islay|ポートエレン近郊|single_malt|ピーテッド,バーボン樽|薬品のようなピート香で知られる。フロアモルティングで麦芽の一部を今も自家製造する。
+アードベッグ 10年|Ardbeg Ten|アードベッグ蒸溜所|scotland|islay|ポートエレン近郊|single_malt|ピーテッド,バーボン樽|強烈なピートと、柑橘のような爽やかさを併せ持つ。
+ラガヴーリン 16年|Lagavulin 16|ラガヴーリン蒸溜所|scotland|islay|ポートエレン近郊|single_malt|ピーテッド|クラシックモルトのアイラ代表。重厚なスモークと甘み。
+カリラ 12年|Caol Ila 12|カリラ蒸溜所|scotland|islay|ポートアスケイグ|single_malt|ピーテッド|アイラ島最大級の蒸溜所。多くのブレンドを支えるスモーキーな原酒。
+ボウモア 12年|Bowmore 12|ボウモア蒸溜所|scotland|islay|ボウモア|single_malt|ピーテッド,シェリー樽|1779年創業、アイラ島最古の蒸溜所の一つ。フロアモルティングを続ける。
+ブルックラディ ザ・クラシック・ラディ|Bruichladdich The Classic Laddie|ブルックラディ蒸溜所|scotland|islay|リンズ半島|single_malt|ノンピート|ピートを焚かないアイラモルト。同じ蒸溜所でヘビーピートのポートシャーロットやオクトモアも造る。
+ポートシャーロット 10年|Port Charlotte 10|ブルックラディ蒸溜所|scotland|islay|リンズ半島|single_malt|ピーテッド|ブルックラディ蒸溜所が造るヘビーピートの銘柄。
+ブナハーブン 12年|Bunnahabhain 12|ブナハーブン蒸溜所|scotland|islay|ポートアスケイグ|single_malt|シェリー樽|伝統的にピートを効かせないアイラモルトとして知られる。
+キルホーマン マキヤーベイ|Kilchoman Machir Bay|キルホーマン蒸溜所|scotland|islay|リンズ半島|single_malt|ピーテッド,バーボン樽|2005年創業の農場蒸溜所。大麦の栽培から瓶詰めまで島内で行う銘柄もある。
+スプリングバンク 10年|Springbank 10|スプリングバンク蒸溜所|scotland|campbeltown|キャンベルタウン|single_malt|ライトピート|製麦から瓶詰めまでを自社で行う。2.5回蒸溜による潮気と厚みのある味わい。
+ロングロウ|Longrow|スプリングバンク蒸溜所|scotland|campbeltown|キャンベルタウン|single_malt|ピーテッド|スプリングバンク蒸溜所で2回蒸溜して造るヘビーピートの銘柄。
+ヘーゼルバーン 10年|Hazelburn 10|スプリングバンク蒸溜所|scotland|campbeltown|キャンベルタウン|single_malt|ノンピート|スプリングバンク蒸溜所で3回蒸溜して造るノンピートの銘柄。
+キルケラン 12年|Kilkerran 12|グレンガイル蒸溜所|scotland|campbeltown|キャンベルタウン|single_malt||2004年に復活したグレンガイル蒸溜所のモルト。
+グレンスコシア 15年|Glen Scotia 15|グレンスコシア蒸溜所|scotland|campbeltown|キャンベルタウン|single_malt|バーボン樽|港町キャンベルタウンの蒸溜所。潮気とオイリーな質感。
+タリスカー 10年|Talisker 10|タリスカー蒸溜所|scotland|islands|スカイ島|single_malt|ピーテッド|スカイ島の蒸溜所。潮とスモーク、胡椒のような刺激。
+ハイランドパーク 12年 ヴァイキング・オナー|Highland Park 12 Viking Honour|ハイランドパーク蒸溜所|scotland|islands|オークニー諸島|single_malt|ライトピート,シェリー樽|ヘザーを含むオークニーのピートで香りづけした、甘くスモーキーなモルト。
+スキャパ スキレン|Scapa Skiren|スキャパ蒸溜所|scotland|islands|オークニー諸島|single_malt|ノンピート,バーボン樽|ローモンドスチルを使ってきたオークニーの蒸溜所。ピートを効かせない爽やかさ。
+アイル・オブ・ジュラ 10年|Isle of Jura 10|ジュラ蒸溜所|scotland|islands|ジュラ島|single_malt|バーボン樽,シェリー樽|アイラ島の隣、人口わずかな島の蒸溜所。
+トバモリー 12年|Tobermory 12|トバモリー蒸溜所|scotland|islands|マル島|single_malt|ノンピート|ノンピートのトバモリーと、ピーテッドのレダイグを造るマル島の蒸溜所。
+レダイグ 10年|Ledaig 10|トバモリー蒸溜所|scotland|islands|マル島|single_malt|ピーテッド|トバモリー蒸溜所が造るピーテッドの銘柄。
+アラン 10年|Arran 10 Year Old|ロックランザ蒸溜所|scotland|islands|アラン島|single_malt|ノンピート|1995年創業。ノンピートで果実味豊かなアラン島のモルト。
+ジョニーウォーカー ブラックラベル 12年|Johnnie Walker Black Label 12|ジョニーウォーカー|scotland||ブレンデッドスコッチ|blended|ライトピート|世界的なブレンデッドスコッチ。スモーキーさと甘さの調和。
+シーバスリーガル 12年|Chivas Regal 12|シーバス・ブラザーズ|scotland||ブレンデッドスコッチ|blended||ストラスアイラなどスペイサイドのモルトを核とする、まろやかなブレンド。
+バランタイン 17年|Ballantine's 17|バランタイン|scotland||ブレンデッドスコッチ|blended||多くのモルトとグレーンを組み合わせた、調和のとれた熟成ブレンド。
+デュワーズ 12年|Dewar's 12|ジョン・デュワー＆サンズ|scotland||ブレンデッドスコッチ|blended||ブレンド後に再び樽で寝かせる「ダブルエイジ」が特徴。
+ザ・フェイマスグラウス|The Famous Grouse|マシュー・グローグ＆サン|scotland||ブレンデッドスコッチ|blended|シェリー樽|ライチョウのラベルで親しまれる、スコットランドの定番ブレンド。
+ホワイトホース ファインオールド|White Horse Fine Old|ホワイトホース|scotland||ブレンデッドスコッチ|blended|ライトピート|アイラのラガヴーリンを核とするとされる、ほのかにスモーキーなブレンド。
+モンキーショルダー|Monkey Shoulder|ウィリアム・グラント＆サンズ|scotland||ブレンデッドモルト|blended_malt|バーボン樽|スペイサイドのモルトだけを組み合わせたブレンデッドモルト。
+コンパスボックス ピートモンスター|Compass Box The Peat Monster|コンパスボックス|scotland||ブレンデッドモルト|blended_malt|ピーテッド|アイラなどのピーテッドモルトを組み合わせたブレンデッドモルト。
+ジェムソン|Jameson|ミドルトン蒸溜所|ireland|cork|ミドルトン|blended||世界で最も売れているアイリッシュウイスキー。3回蒸溜によるなめらかさ。
+ジェムソン ブラックバレル|Jameson Black Barrel|ミドルトン蒸溜所|ireland|cork|ミドルトン|blended|バーボン樽|内側を2度焦がしたバーボン樽で熟成させた、甘く香ばしいブレンド。
+レッドブレスト 12年|Redbreast 12|ミドルトン蒸溜所|ireland|cork|ミドルトン|pot_still|シェリー樽|シングルポットスティルを代表する銘柄。スパイシーで濃厚。
+グリーンスポット|Green Spot|ミドルトン蒸溜所|ireland|cork|ミドルトン|pot_still|バーボン樽,シェリー樽|ダブリンのワイン商ミッチェル家の銘柄として生まれたシングルポットスティル。
+パワーズ ジョンズ・レーン|Powers John's Lane|ミドルトン蒸溜所|ireland|cork|ミドルトン|pot_still|バーボン樽,シェリー樽|かつてのダブリンのジョンズ・レーン蒸溜所の名を冠するシングルポットスティル。
+ミドルトン ベリー・レア|Midleton Very Rare|ミドルトン蒸溜所|ireland|cork|ミドルトン|blended|バーボン樽|毎年異なる年号でリリースされる、ミドルトンの最上級ブレンド。
+ブッシュミルズ オリジナル|Bushmills Original|ブッシュミルズ蒸溜所|ireland|northern_ireland|アントリム|blended||1608年の蒸溜免許にちなむ、北アイルランドの蒸溜所のブレンド。
+ブッシュミルズ 10年|Bushmills 10|ブッシュミルズ蒸溜所|ireland|northern_ireland|アントリム|single_malt|バーボン樽,シェリー樽|3回蒸溜によるなめらかなアイリッシュシングルモルト。
+ティーリング スモールバッチ|Teeling Small Batch|ティーリング蒸溜所|ireland|dublin|ダブリン|blended|ラム樽|ラム樽で後熟させたブレンド。2015年、ダブリンに久々の新しい蒸溜所を開いた。
+ロー＆コー|Roe & Co|ロー＆コー蒸溜所|ireland|dublin|ダブリン|blended|バーボン樽|かつてのジョージ・ロー蒸溜所の名にちなむ、ダブリンのブレンド。
+タラモアデュー|Tullamore D.E.W.|タラモア蒸溜所|ireland|east_midlands|オファリー|blended||ポットスティル・モルト・グレーンの3種の原酒を合わせたブレンド。
+キルベガン|Kilbeggan|キルベガン蒸溜所|ireland|east_midlands|ウェストミース|blended||1757年創業とされる、現存最古級の蒸溜所の名を持つブレンド。
+カネマラ|Connemara|クーリー蒸溜所|ireland|east_midlands|ラウス|single_malt|ピーテッド|アイリッシュでは珍しいピーテッドのシングルモルト。
+ターコネル|Tyrconnell|クーリー蒸溜所|ireland|east_midlands|ラウス|single_malt|バーボン樽|2回蒸溜で造る、果実味豊かなアイリッシュシングルモルト。
+スレーン|Slane|スレーン蒸溜所|ireland|east_midlands|ミース|blended|バーボン樽,シェリー樽|3種類の樽を使う「トリプルカスク」のブレンド。
+ディングル シングルモルト|Dingle Single Malt|ディングル蒸溜所|ireland|ireland_west|ケリー|single_malt|バーボン樽,シェリー樽|2012年創業、ディングル半島の小さな蒸溜所。
+ウォーターフォード|Waterford|ウォーターフォード蒸溜所|ireland|south_east|ウォーターフォード|single_malt|バーボン樽|大麦の産地（畑）ごとの違いを追う蒸溜所。
+ライターズティアーズ|Writers' Tears|ウォルシュ・ウイスキー|ireland|south_east|カーロウ|blended|バーボン樽|ポットスティルとモルトを組み合わせた、なめらかなブレンド。
+メーカーズマーク|Maker's Mark|メーカーズマーク蒸溜所|usa|kentucky|ロレット|bourbon|冬小麦|ライ麦の代わりに冬小麦を使うバーボン。赤い封蝋で知られる。
+ワイルドターキー 8年|Wild Turkey 8 Years|ワイルドターキー蒸溜所|usa|kentucky|ローレンスバーグ|bourbon||高めの度数（50.5%）で瓶詰めされる、力強いバーボン。
+ジムビーム|Jim Beam|ジェームズ・B・ビーム蒸溜所|usa|kentucky|クレアモント|bourbon||世界で最も売れているバーボン。軽やかで甘い。
+ノブクリーク 9年|Knob Creek 9 Years|ジェームズ・B・ビーム蒸溜所|usa|kentucky|クレアモント|bourbon||禁酒法以前のバーボンをイメージした、長熟でフルボディのスモールバッチ。
+バッファロートレース|Buffalo Trace|バッファロートレース蒸溜所|usa|kentucky|フランクフォート|bourbon||バッファローが通った道にちなむ、ケンタッキーの歴史ある蒸溜所のバーボン。
+ブラントン シングルバレル|Blanton's Single Barrel|バッファロートレース蒸溜所|usa|kentucky|フランクフォート|bourbon||1984年に登場した、シングルバレル・バーボンの先駆け。
+W.L.ウェラー スペシャルリザーブ|W.L. Weller Special Reserve|バッファロートレース蒸溜所|usa|kentucky|フランクフォート|bourbon|冬小麦|小麦を使った、やわらかい口当たりのバーボン。
+ウッドフォードリザーブ|Woodford Reserve|ウッドフォードリザーブ蒸溜所|usa|kentucky|ヴェルサイユ|bourbon||ポットスチルの原酒と連続式の原酒を組み合わせる、香り豊かなバーボン。
+フォアローゼズ|Four Roses|フォアローゼズ蒸溜所|usa|kentucky|ローレンスバーグ|bourbon||2種のマッシュビルと5種の酵母を組み合わせ、10種類の原酒を造り分ける。
+エライジャクレイグ スモールバッチ|Elijah Craig Small Batch|ヘブンヒル蒸溜所|usa|kentucky|バーズタウン|bourbon||樽の内側を焦がす製法を始めたとの伝説がある牧師の名を冠する。
+エヴァン・ウィリアムス ブラックラベル|Evan Williams Black Label|ヘブンヒル蒸溜所|usa|kentucky|バーズタウン|bourbon||ケンタッキー最初期の蒸溜業者の名を冠する、手頃な定番バーボン。
+オールドフォレスター 86プルーフ|Old Forester 86 Proof|ブラウン・フォーマン|usa|kentucky|ルイビル|bourbon||1870年発売。最初期に瓶詰めで売られたバーボンとされる。
+リッテンハウス ライ|Rittenhouse Rye|ヘブンヒル蒸溜所|usa|kentucky|バーズタウン|rye||ボトルド・イン・ボンド規格のライウイスキー。カクテルの定番。
+サゼラック ライ|Sazerac Rye|バッファロートレース蒸溜所|usa|kentucky|フランクフォート|rye||ニューオーリンズのカクテル「サゼラック」の名を持つライウイスキー。
+ブレット ライ|Bulleit Rye|ブレット|usa|indiana|ローレンスバーグ（インディアナ）|rye||ライ麦の比率が高い、スパイシーなライウイスキー。インディアナの蒸溜所で造られる。
+ジャックダニエル オールドNo.7|Jack Daniel's Old No.7|ジャックダニエル蒸溜所|usa|tennessee|リンチバーグ|tennessee||樽詰め前にサトウカエデの木炭でろ過する、世界で最も有名なテネシーウイスキー。
+ジョージディッケル No.12|George Dickel No. 12|カスケード・ホロウ蒸溜所|usa|tennessee|タラホーマ|tennessee||原酒を冷やしてから木炭でろ過する、独自の製法によるテネシーウイスキー。
+アンクル・ニアレスト 1856|Uncle Nearest 1856|ニアレスト・グリーン蒸溜所|usa|tennessee|ショービルビル|tennessee||ジャック・ダニエルに蒸溜を教えたとされるネイサン・"ニアレスト"・グリーンに捧げる銘柄。
+バルコネス ベイビーブルー|Balcones Baby Blue|バルコネス蒸溜所|usa|texas|ウェイコ|american|ブルーコーン|ブルーコーン（青いトウモロコシ）を使ったコーンウイスキー。
+ギャリソン・ブラザーズ スモールバッチ|Garrison Brothers Small Batch|ギャリソン・ブラザーズ蒸溜所|usa|texas|ハイ|bourbon||テキサスの暑さの中で熟成する、濃厚なクラフトバーボン。
+ハドソン ベイビーバーボン|Hudson Baby Bourbon|ハドソン・ウイスキー|usa|new_york|ガーディナー|bourbon||ニューヨーク州のクラフト蒸溜を切り開いた銘柄。小さな樽で熟成させる。
+ストラナハンズ オリジナル|Stranahan's Original|ストラナハンズ蒸溜所|usa|us_west|デンバー（コロラド）|american|大麦麦芽100%|ロッキー山脈の麓で造るアメリカン・シングルモルト。
+ウエストランド アメリカン・シングルモルト|Westland American Single Malt|ウエストランド蒸溜所|usa|us_west|シアトル（ワシントン）|american|大麦麦芽100%|太平洋岸北西部の大麦で造るアメリカン・シングルモルト。
+ハイウエスト ダブルライ|High West Double Rye|ハイウエスト蒸溜所|usa|us_west|パークシティ（ユタ）|rye||2種類のライウイスキーを組み合わせた、スパイシーな一本。
+カナディアンクラブ|Canadian Club|ハイラム・ウォーカー蒸溜所|canada|ontario|ウィンザー|blended||熟成前に原酒を混ぜる「プレブレンド」方式による、軽やかなカナディアン。
+ロットNo.40|Lot No. 40|ハイラム・ウォーカー蒸溜所|canada|ontario|ウィンザー|rye|ライ麦100%|銅製のポットスチルで蒸溜する、ライ麦100%のカナディアン。
+フォーティークリーク バレルセレクト|Forty Creek Barrel Select|フォーティークリーク蒸溜所|canada|ontario|グリムズビー|blended||ライ・大麦・トウモロコシを別々に蒸溜・熟成してから合わせる。
+クラウンローヤル|Crown Royal|ギムリ蒸溜所|canada|prairies|マニトバ|blended||1939年の英国王のカナダ訪問を記念して生まれたブレンド。
+アルバータ・プレミアム|Alberta Premium|アルバータ蒸溜所|canada|prairies|カルガリー|rye|ライ麦100%|ライ麦100%で造る、スパイシーなカナディアン。
+グレンブレトン レア|Glen Breton Rare|グレノラ蒸溜所|canada|nova_scotia|ケープブレトン島|single_malt||北米で早い時期に生まれたシングルモルト蒸溜所の銘柄。
+山崎 12年|Yamazaki 12|サントリー山崎蒸溜所|japan|kinki|大阪府島本町|single_malt|ミズナラ樽,シェリー樽|1923年に建設が始まった、日本初の本格モルトウイスキー蒸溜所の代表銘柄。
+山崎|Yamazaki|サントリー山崎蒸溜所|japan|kinki|大阪府島本町|single_malt|ワイン樽,ミズナラ樽|多彩な樽の原酒を組み合わせた、華やかで甘やかなシングルモルト。
+白州|Hakushu|サントリー白州蒸溜所|japan|koshinetsu|山梨県北杜市|single_malt|ライトピート|南アルプスの森の中の蒸溜所。爽やかでほのかにスモーキー。
+響 JAPANESE HARMONY|Hibiki Japanese Harmony|サントリー|japan||ブレンデッド|blended|ミズナラ樽|山崎・白州のモルトと知多のグレーンを調和させたブレンド。
+知多|The Chita|サントリー知多蒸溜所|japan|hokuriku_tokai|愛知県知多市|grain||連続式蒸溜機で造る、軽やかなシングルグレーン。ハイボール向き。
+角瓶|Kakubin|サントリー|japan||ブレンデッド|blended||1937年発売。亀甲模様のボトルで知られるハイボールの定番。
+余市|Yoichi|ニッカウヰスキー余市蒸溜所|japan|hokkaido|北海道余市町|single_malt|ピーテッド|石炭直火蒸溜を続ける蒸溜所。力強くスモーキー。
+宮城峡|Miyagikyo|ニッカウヰスキー宮城峡蒸溜所|japan|tohoku|宮城県仙台市|single_malt|シェリー樽|山あいの清流のそばの蒸溜所。華やかでフルーティ。
+竹鶴 ピュアモルト|Taketsuru Pure Malt|ニッカウヰスキー|japan||ブレンデッドモルト|blended_malt||余市と宮城峡のモルトをブレンドした、創業者の名を冠する銘柄。
+ニッカ フロム・ザ・バレル|Nikka From the Barrel|ニッカウヰスキー|japan||ブレンデッド|blended||ブレンド後に再び樽で寝かせ、51.4%の高めの度数で瓶詰めする。
+ニッカ カフェグレーン|Nikka Coffey Grain|ニッカウヰスキー宮城峡蒸溜所|japan|tohoku|宮城県仙台市|grain||旧式のカフェ式連続蒸溜機で造る、甘く香ばしいグレーン。
+ブラックニッカ クリア|Black Nikka Clear|ニッカウヰスキー|japan||ブレンデッド|blended|ノンピート|ノンピートのモルトを使った、クセのない日常のブレンド。
+イチローズモルト ミズナラウッドリザーブ|Ichiro's Malt Mizunara Wood Reserve|ベンチャーウイスキー 秩父蒸溜所|japan|kanto|埼玉県秩父市|blended_malt|ミズナラ樽|ミズナラ樽で後熟させたブレンデッドモルト。
+イチローズモルト 秩父 ザ・ピーテッド|Ichiro's Malt Chichibu The Peated|ベンチャーウイスキー 秩父蒸溜所|japan|kanto|埼玉県秩父市|single_malt|ピーテッド|2008年に蒸溜を始めた秩父蒸溜所のピーテッドモルト。
+駒ヶ岳|Komagatake|本坊酒造 マルス駒ヶ岳蒸溜所|japan|koshinetsu|長野県宮田村|single_malt||中央アルプスの標高約800mにある蒸溜所のシングルモルト。
+岩井トラディション|Iwai Tradition|本坊酒造|japan||ブレンデッド|blended||マルスの蒸溜所を設計した岩井喜一郎の名を冠するブレンド。
+津貫|Tsunuki|本坊酒造 マルス津貫蒸溜所|japan|kyushu|鹿児島県南さつま市|single_malt||焼酎の里に2016年に生まれた蒸溜所のシングルモルト。
+富士 シングルグレーン|Fuji Single Grain|キリンディスティラリー 富士御殿場蒸溜所|japan|koshinetsu|静岡県御殿場市|grain||複数のタイプの連続式蒸溜機で造り分けるグレーン。
+静岡 プロローグK|Shizuoka Prologue K|ガイアフロー静岡蒸溜所|japan|koshinetsu|静岡市|single_malt||薪の直火で加熱する蒸溜器を使う、山あいの蒸溜所。
+厚岸 シングルモルト（二十四節気シリーズ）|Akkeshi Single Malt|堅展実業 厚岸蒸溜所|japan|hokkaido|北海道厚岸町|single_malt|ピーテッド|アイラのような環境を求めて霧の港町に生まれた蒸溜所。
+嘉之助 シングルモルト|Kanosuke Single Malt|小正嘉之助蒸溜所|japan|kyushu|鹿児島県日置市|single_malt|焼酎樽|焼酎蔵が2017年に開いた、東シナ海に面した蒸溜所。
+三郎丸|Saburomaru|若鶴酒造 三郎丸蒸留所|japan|hokuriku_tokai|富山県砺波市|single_malt|ピーテッド|高岡の銅器の鋳造技術で造った蒸溜器を使う、北陸の蒸溜所。
+長濱|Nagahama|長濱蒸溜所|japan|kinki|滋賀県長浜市|single_malt||ビール工房に併設された、日本最小級の蒸溜所。
+あかし|Akashi|江井ヶ嶋酒造|japan|kinki|兵庫県明石市|blended||明石の海辺の酒蔵が造るブレンド。
+安積|Asaka|笹の川酒造 安積蒸溜所|japan|tohoku|福島県郡山市|single_malt||福島の老舗酒蔵が2016年に新たに開いた蒸溜所。
+桜尾|Sakurao|桜尾蒸留所|japan|chugoku_shikoku|広島県廿日市市|single_malt||瀬戸内の海辺の熟成庫と、山あいのトンネルでの熟成を使い分ける。
+サリヴァンズ・コーヴ|Sullivans Cove|サリヴァンズ・コーヴ蒸溜所|australia|tasmania|ホバート|single_malt|バーボン樽|2014年に世界的なアワードで最高のシングルモルトに選ばれたタスマニアの蒸溜所。
+ラーク|Lark|ラーク蒸溜所|australia|tasmania|ホバート|single_malt||1992年に蒸溜の許可を得て、タスマニアのウイスキー復興を始めた蒸溜所。
+ヘリヤーズロード|Hellyers Road|ヘリヤーズロード蒸溜所|australia|tasmania|バーニー|single_malt||タスマニア北部の乳業会社が始めた蒸溜所。
+スターワード ノヴァ|Starward Nova|スターワード蒸溜所|australia|victoria|メルボルン|single_malt|ワイン樽|オーストラリアの赤ワイン樽で熟成させた、果実味豊かなモルト。
+ライムバーナーズ|Limeburners|グレート・サザン蒸溜所|australia|western_australia|オールバニー|single_malt||西オーストラリア南端の港町で造るシングルモルト。
+ザ・イングリッシュ オリジナル|The English Original|イングリッシュ・ウイスキー・カンパニー|england||ノーフォーク|single_malt|バーボン樽|2006年創業。イングランドのシングルモルト復興の先駆け。
+コッツウォルズ シングルモルト|Cotswolds Single Malt|コッツウォルズ蒸溜所|england||コッツウォルズ|single_malt|ワイン樽,バーボン樽|地元の大麦を使う、イングランドの新しい蒸溜所。
+ペンダーリン マデイラ|Penderyn Madeira Finish|ペンダーリン蒸溜所|wales||ブレコン・ビーコンズ|single_malt|マデイラ樽|独自設計の蒸溜器で造るウェールズのシングルモルト。
+アルモリック クラシック|Armorik Classic|ウォーレンジェム蒸溜所|france||ブルターニュ|single_malt||ブルターニュのリキュール蔵が始めた、フランスのシングルモルト。
+ハイ・コースト|High Coast|ハイ・コースト蒸溜所|sweden||オンゲルマンランド|single_malt|ピーテッド|スウェーデン北部、バルト海に面した蒸溜所。
+カバラン クラシック|Kavalan Classic|カバラン蒸溜所|taiwan||宜蘭|single_malt||亜熱帯の気候で熟成が早く進む、台湾のシングルモルト。
+カバラン ソリスト ヴィーニョ・バリック|Kavalan Solist Vinho Barrique|カバラン蒸溜所|taiwan||宜蘭|single_malt|ワイン樽|2015年に世界的なアワードで最高のシングルモルトに選ばれた。
+アムルット フュージョン|Amrut Fusion|アムルット蒸溜所|india||ベンガルール|single_malt|ピーテッド|インド産の大麦とスコットランド産のピーテッド麦芽を組み合わせる。
+ポール・ジョン ブリリアンス|Paul John Brilliance|ポール・ジョン蒸溜所|india||ゴア|single_malt|バーボン樽|インド産の6条大麦で造る、ゴアのシングルモルト。
+ベインズ ケープ・マウンテン|Bain's Cape Mountain|ジェームス・セジウィック蒸溜所|south_africa||ウェリントン|grain|バーボン樽|南アフリカ産のトウモロコシで造るシングルグレーン。
+カードローナ シングルモルト|Cardrona Single Malt|カードローナ蒸溜所|new_zealand||セントラル・オタゴ|single_malt|シェリー樽|南島の山あいにある、ニュージーランドの蒸溜所。

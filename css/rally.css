@@ -1,0 +1,111 @@
+/* Whisky stamp rally (js/rally.js). Colours follow the atelier palette in css/atelier.css. */
+.rally-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.rally-sum div{background:#fffaf0;border:1px solid var(--line);border-radius:5px;padding:10px 8px;text-align:center}
+.rally-sum b{font-size:26px;color:#9a4f24;letter-spacing:.04em}
+.rally-sum small{display:block;font:11px sans-serif;color:var(--muted);margin-top:2px}
+.rally-home{display:grid;gap:4px}
+.rally-home h3{margin:4px 0;font-size:20px;letter-spacing:.1em}
+.eyebrow-dark{font:11px sans-serif;letter-spacing:.2em;color:#a07a49}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.back{margin:6px 0 0;min-height:38px;padding:8px 14px}
+
+.seg{display:inline-flex;border:1px solid #a18c65;border-radius:999px;overflow:hidden;margin:14px 0 8px}
+.seg button{border:0;background:#fff7e8;padding:9px 18px;min-height:40px;font-weight:bold}
+.seg button.on{background:#3a281c;color:#fff3df}
+.map-frame{background:#cddbd5;border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:inset 0 0 0 4px #fffaf055}
+.map-frame svg{display:block;width:100%;height:auto;max-height:78vh;margin:auto}
+.map-wait{padding:60px 16px;text-align:center;font:13px sans-serif;color:var(--muted)}
+.sea{fill:#cddbd5}
+.land{fill:#e9e3d3;stroke:#fbf7ee;stroke-width:.6}
+.wc{fill:#d8bd8a;stroke:#fbf7ee;stroke-width:.6;cursor:pointer;transition:fill .2s}
+.wc:hover{fill:#c29a5e}
+.wc.got{fill:#9a4f24}
+.wc.got:hover{fill:#7a3c18}
+.nb{fill:#e6e0d1;stroke:#fbf7ee;stroke-width:1.2}
+.u{fill:#f6f0e2;stroke:#c9bb9d;stroke-width:1}
+.u.ar{fill:#e6cf9f;cursor:pointer}
+.u.ar:hover{fill:#d9b878}
+.u.ar.got{fill:#d39b8e}
+.pin{cursor:pointer}
+.pin circle{fill:#fffaf0;stroke:#9a4f24;stroke-width:4}
+.pin.got circle{fill:#9a4f24}
+.pin .ring{fill:none!important;stroke:#9a4f24;stroke-width:3;stroke-dasharray:6 4}
+.pin text{fill:#3b2a26;font-family:"Hiragino Sans","Yu Gothic",sans-serif;font-weight:bold;paint-order:stroke;stroke:#fffaf0;stroke-width:7px;stroke-linejoin:round}
+.pin.got text{fill:#7a3c18}
+.legend{font:12px sans-serif;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 2px}
+.lg{display:inline-block;width:14px;height:14px;border-radius:3px;background:#d8bd8a;border:1px solid #fff;margin-left:6px}
+.lg.got{background:#9a4f24}
+
+.country-grid,.area-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.country-card,.area-card{position:relative;padding:14px 12px;min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.country-card b,.area-card b{font-size:16px;letter-spacing:.06em;padding-right:30px}
+.country-card small,.area-card small{font:12px sans-serif;color:var(--muted)}
+.mini-stamp{position:absolute;right:9px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:50%;border:2px dashed #cbbd9f;display:grid;place-items:center;font-size:13px;font-weight:bold}
+.got .mini-stamp{border:2px solid #9a4f24;color:#9a4f24;transform:rotate(-12deg);box-shadow:inset 0 0 0 2px #fffcf4,inset 0 0 0 3px #9a4f2480}
+.country-card.got,.area-card.got{background:#fff4ee;border-color:#d9a99c}
+.got-text{color:#9a4f24;margin-left:8px}
+
+.area-hero{display:flex;gap:16px;align-items:center;margin:14px 0;padding:16px;background:#fffaf0;border:1px solid var(--line);border-radius:6px}
+.area-hero h2{margin:4px 0 6px;font-size:24px;letter-spacing:.08em}
+.area-hero p{margin:0;font-size:14px;line-height:1.8}
+.stamp{flex:none;width:104px;height:104px;border-radius:50%;border:3px dashed #cbbd9f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#b5a789;padding:8px}
+.stamp b{font-size:15px;line-height:1.3;letter-spacing:.04em}
+.stamp small{font:10px sans-serif;letter-spacing:.12em;margin-top:4px}
+.stamp.got{border:4px double #9a4f24;color:#9a4f24;transform:rotate(-10deg);background:radial-gradient(circle,#fff4ee 55%,#f7dcd3);animation:stampin .45s ease-out}
+@keyframes stampin{0%{transform:scale(1.6) rotate(-25deg);opacity:0}70%{transform:scale(.94) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-10deg)}}
+
+.brand-list{display:grid;gap:8px}
+.brand-row{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fffcf4;border:1px solid var(--line);border-radius:5px;padding:12px 14px}
+.bmain{min-width:0;flex:1}
+.brand-row h3{margin:6px 0 2px;font-size:17px}
+.brand-row small{display:block;font:12px/1.6 sans-serif;color:var(--muted)}
+.brand-row .grapes{color:#8a6a45}
+.brand-row p{margin:6px 0 0;font-size:13px;line-height:1.7;color:#4f4a3f}
+.brand-row .btn{flex:none;white-space:nowrap}
+.tag.drank{background:#9a4f24;color:#fff4ea;margin-left:6px}
+.t-single_malt{background:#f3dfbf!important;color:#7a4a17!important}
+.t-blended_malt{background:#eedcc4!important;color:#6b4423!important}
+.t-blended{background:#e9e1cc!important;color:#5c5030!important}
+.t-grain{background:#f1ebc9!important;color:#6b5a1d!important}
+.t-pot_still{background:#e2ecdf!important;color:#3e5c3a!important}
+.t-bourbon{background:#ecd1c2!important;color:#7a3a1f!important}
+.t-rye{background:#e7d3cf!important;color:#6d3030!important}
+.t-tennessee{background:#e0d6cc!important;color:#4a3a2a!important}
+.t-american{background:#dde3ea!important;color:#3a4a5c!important}
+
+.rform{display:grid;gap:12px;max-width:620px}
+.rform label{display:grid;gap:6px;font:13px sans-serif;color:var(--muted)}
+.rform input,.rform select,.rform textarea{font:16px sans-serif;padding:11px;border:1px solid var(--line);border-radius:4px;background:#fffaf0;color:var(--ink);width:100%}
+.rform .panel{margin:0}
+.rform .panel h3{margin:6px 0 2px}
+.rate-row{display:flex;align-items:center;gap:2px;font:13px sans-serif;color:var(--muted)}
+.rate-row span{margin-right:8px}
+.star{border:0;background:none;font-size:30px;color:#d6cbb1;min-width:44px;min-height:44px;padding:0}
+.star.on{color:#c08a2e}
+.age p{line-height:1.8}
+
+.rec{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;background:#fffcf4;border:1px solid var(--line);border-radius:5px;padding:12px 14px;margin:8px 0}
+.rec h3{margin:4px 0;font-size:17px}
+.rec small{font:12px sans-serif;color:var(--muted)}
+.rec p{margin:6px 0 0;font-size:13px;line-height:1.7}
+.stars{color:#c08a2e;letter-spacing:2px;margin-top:4px}
+.stars span{color:#ddd3bd}
+.rec-actions{display:flex;flex-direction:column;gap:6px}
+.rec-actions .btn{min-height:36px;padding:6px 12px;font-size:13px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.badge{border:1px dashed #cbbd9f;border-radius:5px;padding:10px;color:#a99d84;background:#fbf6ea}
+.badge b{display:block;font-size:15px}
+.badge small{font:11px/1.5 sans-serif}
+.badge.on{border:1px solid #c7a26a;color:#5a3d2c;background:linear-gradient(135deg,#fff8e6,#f6e5c3)}
+
+#rtoast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#2f2523;color:#fff3df;padding:12px 18px;border-radius:999px;font:14px sans-serif;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90vw;text-align:center}
+#rtoast.show{opacity:1;transform:translate(-50%,0)}
+#rtoast.big{background:#9a4f24;font-size:16px;font-weight:bold;box-shadow:0 8px 24px #0004}
+
+@media(max-width:560px){
+  .brand-row{flex-direction:column;align-items:stretch}
+  .brand-row .btn{width:100%}
+  .area-hero{flex-direction:column;text-align:center}
+  .stamp{width:92px;height:92px}
+  .country-grid,.area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
