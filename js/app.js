@@ -9,34 +9,21 @@ try { state = { ...initial, ...JSON.parse(localStorage.getItem(STORE) || '{}') }
 let quizMode = 'all', quizLimit = 10, quizSession = [], quizResults = [], optionOrder = [];
 let page = 'home', lessonIndex = 0, step = 0, answer = -1, profile = 0, topic = 'すべて', search = '', quizIndex = 0, quizAnswer = -1, score = 0, favOnly = false;
 
-function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { /* storage full or private mode */ } }
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(state)); }
+  catch {
+    const warn = document.getElementById('storage-warning');
+    warn.hidden = false;
+    warn.textContent = 'この端末に保存できません。設定からバックアップを保存してください。';
+  }
+}
 function esc(x) { return String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function head(a, b) { return '<div class="section"><h2>' + a + '</h2><small>' + b + '</small></div>'; }
 function btn(a, t, c = '') { return '<button class="btn ' + c + '" ' + a + '>' + t + '</button>'; }
 
-// ---------- character art (drawn here as SVG; no image files needed) ----------
-const artCache = {};
-function charSvg(i) {
-  if (artCache[i]) return artCache[i];
-  const p = PEOPLE[i], c = p[8];
-  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">' +
-    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + c + '" stop-opacity=".85"/><stop offset=".45" stop-color="' + c + '"/><stop offset="1" stop-color="#2a1a10" stop-opacity=".9"/></linearGradient></defs>' +
-    '<ellipse cx="120" cy="306" rx="78" ry="9" fill="#2a1a10" opacity=".18"/>' +
-    '<rect x="104" y="14" width="32" height="26" rx="5" fill="#6b4a32"/>' +
-    '<path d="M108 40h24v38c0 14 44 24 44 58v150c0 9-7 16-16 16H80c-9 0-16-7-16-16V136c0-34 44-44 44-58z" fill="url(#g)" stroke="#2a1a10" stroke-opacity=".35" stroke-width="2"/>' +
-    '<path d="M78 140c0-14 10-24 22-30" stroke="#fff" stroke-opacity=".35" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-    '<rect x="76" y="160" width="88" height="112" rx="6" fill="#f8efdc" stroke="#b8945a" stroke-width="2"/>' +
-    '<rect x="82" y="166" width="76" height="100" rx="3" fill="none" stroke="#c9a96e" stroke-width="1"/>' +
-    '<circle cx="104" cy="196" r="5" fill="#3a2618"/><circle cx="136" cy="196" r="5" fill="#3a2618"/>' +
-    '<circle cx="106" cy="194" r="1.6" fill="#fff"/><circle cx="138" cy="194" r="1.6" fill="#fff"/>' +
-    '<ellipse cx="96" cy="208" rx="7" ry="4" fill="#e79a86" opacity=".55"/><ellipse cx="144" cy="208" rx="7" ry="4" fill="#e79a86" opacity=".55"/>' +
-    '<path d="M110 208q10 9 20 0" stroke="#3a2618" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-    '<text x="120" y="238" text-anchor="middle" font-family="serif" font-size="19" font-weight="bold" fill="#3a2618">' + p[0] + '</text>' +
-    '<text x="120" y="256" text-anchor="middle" font-family="sans-serif" font-size="10" letter-spacing="1" fill="#8a6a45">' + p[1] + '</text>' +
-    '</svg>';
-  return (artCache[i] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+function portrait(i, cl = '') {
+  return '<img class="loaded ' + cl + '" src="assets/people/' + PEOPLE[i][7] + '.webp" alt="' + PEOPLE[i][0] + '">';
 }
-function portrait(i, cl = '') { return '<img class="loaded ' + cl + '" src="' + charSvg(i) + '" alt="' + PEOPLE[i][0] + '（' + PEOPLE[i][1] + '）">'; }
 function art(i) { return '<div class="art-frame">' + portrait(i) + '</div>'; }
 
 function go(p) {
@@ -45,30 +32,6 @@ function go(p) {
   render(); window.scrollTo(0, 0);
 }
 
-// ---------- home ----------
-const HERO = '<svg class="hero-art" viewBox="0 0 980 560" role="img" aria-label="熟成庫の樽と蒸溜器"><defs>' +
-  '<linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1d14"/><stop offset="1" stop-color="#5a3a22"/></linearGradient>' +
-  '<radialGradient id="hl" cx=".72" cy=".25" r=".6"><stop offset="0" stop-color="#f3c77a" stop-opacity=".55"/><stop offset="1" stop-color="#f3c77a" stop-opacity="0"/></radialGradient>' +
-  '<linearGradient id="cu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a4a22"/><stop offset=".5" stop-color="#d98b4a"/><stop offset="1" stop-color="#7a3e1a"/></linearGradient></defs>' +
-  '<rect width="980" height="560" fill="url(#hs)"/><rect width="980" height="560" fill="url(#hl)"/>' +
-  '<path d="M640 70h120l-20 40h-80z" fill="#f6dca0" opacity=".25"/>' +
-  [0, 1, 2].map(r => [0, 1, 2, 3, 4, 5, 6].map(k => { const x = 40 + k * 128 + (r % 2) * 64, y = 470 - r * 92; return '<g transform="translate(' + x + ' ' + y + ')"><ellipse cx="0" cy="0" rx="58" ry="44" fill="#6b4126" stroke="#2a1a10" stroke-width="3"/><ellipse cx="0" cy="0" rx="40" ry="30" fill="#7d4e2e"/><path d="M-58 -10h116M-58 10h116" stroke="#3a2618" stroke-width="5" opacity=".6"/><circle cx="0" cy="0" r="5" fill="#2a1a10"/></g>'; }).join('')).join('') +
-  '<g transform="translate(760 70)"><path d="M70 0h20v40c0 20 60 30 60 90v80c0 30-30 50-80 50s-80-20-80-50v-80c0-60 60-70 60-90z" fill="url(#cu)" stroke="#3a1e0a" stroke-width="3"/><path d="M90 6c60 0 90 10 110 40" stroke="url(#cu)" stroke-width="12" fill="none"/></g>' +
-  '</svg>';
-function home() {
-  const next = LESSONS.findIndex((_, i) => !state.done.includes(i));
-  return '<section class="hero">' + HERO + '<div class="hero-title"><small>WHISKY NO ATELIER</small><h1>ウイスキーの<br>アトリエ</h1><p>麦と火と樽の物語</p></div><div class="hero-copy">' +
-    btn('data-go="brew"', 'ウイスキーを造る', 'primary') +
-    btn(state.storyResume ? 'data-resume' : 'data-lesson="' + Math.max(0, next) + '"', state.storyResume ? '前回の会話から再開' : next < 0 ? '物語を読み返す' : state.done.length ? '物語を続ける' : '物語をはじめる') + '</div></section>' +
-    rallyHome() +
-    '<div class="quick-menu">' + [['brew', '蒸溜工房'], ['regions', '世界の産地'], ['gallery', 'ウイスキー図鑑'], ['varieties', '種類と樽'], ['collection', '熟成庫']].map(x => btn('data-go="' + x[0] + '"', x[1])).join('') + '</div>' +
-    head('アトリエの仲間', 'SIX STYLES') + '<div class="grid people">' + PEOPLE.map((p, i) => '<button class="card person" data-person="' + i + '">' + art(i) + '<div class="pad"><span class="tag">' + p[2] + '</span><h3>' + p[0] + '</h3><p>' + p[1] + '</p></div></button>').join('') + '</div>' +
-    head('アトリエの楽しみ方', 'CONTENTS') + '<div class="grid">' + [['varieties', '種類と樽', STYLES.length + '項目を比較'], ['brew', '蒸溜工房', '自分だけの一本'], ['learn', LESSONS.length + '章の物語', '製造とテイスティング'], ['regions', '世界の産地', '蒸溜所の土地を巡る'], ['gallery', 'ウイスキー図鑑', '定番の銘柄'], ['quiz', '学習クイズ', '製法・産地・テイスティング'], ['collection', '熟成庫', '完成したウイスキー']].map(x => '<button class="card feature" data-go="' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + ' ›</span></button>').join('') + '</div>' +
-    '<div class="panel">修了 ' + state.done.length + ' / ' + LESSONS.length + ' 章<div class="meter"><i style="width:' + state.done.length / LESSONS.length * 100 + '%"></i></div>作品 ' + state.collection.length + ' 本</div>' +
-    '<p class="note">創作キャラクターによる学習ゲームです。蒸溜工房の数値はゲーム上の抽象表現で、実際の製造手順ではありません。</p>';
-}
-
-// ---------- story ----------
 function learn() {
   return head('ウイスキー造りの物語', 'LEARNING PATH') + LESSONS.map((l, i) => '<button class="card chapter" data-lesson="' + i + '"><div class="thumb">' + art(l[1]) + '</div><div class="copy"><span class="num">CHAPTER ' + (i + 1) + '</span><h3>' + l[0] + '</h3></div><div class="mark">' + (state.done.includes(i) ? '済' : '›') + '</div></button>').join('');
 }
@@ -84,7 +47,7 @@ function story() {
     '<div class="story-box"><span class="speaker">' + (q ? '確認問題' : PEOPLE[s][0]) + '</span>' +
     (q ? '<h3>' + l[3] + '</h3><div class="answers">' + storyOrder(lessonIndex).map(k => '<button class="answer ' + (answer >= 0 ? (k === l[5] ? 'correct' : k === answer ? 'wrong' : '') : '') + '" data-answer="' + k + '" ' + (answer >= 0 ? 'disabled' : '') + '>' + l[4][k] + '</button>').join('') + '</div>' +
       (answer >= 0 ? '<p class="feedback">' + (answer === l[5] ? '正解！ ' : 'もう一度！ ') + l[6] + '</p>' : '') +
-      '<div class="story-controls">' + btn('data-prev', '‹ 復習', 'secondary') + (answer < 0 ? '' : answer !== l[5] ? btn('data-retry', '再挑戦', 'primary') : lessonIndex + 1 < LESSONS.length ? btn('data-lesson="' + (lessonIndex + 1) + '"', '次の章 ›', 'primary') : btn('data-go="quiz"', '学習クイズへ', 'primary')) + '</div>'
+      '<div class="story-controls">' + btn('data-prev', '‹ 復習', 'secondary') + (answer === l[5] ? btn('data-field-chapter="' + lessonIndex + '"', '応用問題へ') : '') + (answer < 0 ? '' : answer !== l[5] ? btn('data-retry', '再挑戦', 'primary') : lessonIndex + 1 < LESSONS.length ? btn('data-lesson="' + (lessonIndex + 1) + '"', '次の章 ›', 'primary') : btn('data-go="quiz"', '学習クイズへ', 'primary')) + '</div>'
       : '<p class="story-text">' + lines[step][1] + '</p><div class="story-controls">' + btn('data-prev ' + (!step ? 'disabled' : ''), '‹ 戻る', 'secondary') + '<span>' + (step + 1) + ' / ' + lines.length + '</span>' + btn('data-next', step === lines.length - 1 ? '確認問題へ ›' : '次の会話 ›', 'primary') + '</div>') +
     '</div></section>';
 }
@@ -181,13 +144,7 @@ function quiz() {
 }
 
 // ---------- shell ----------
-const tabs = [['home', '⌂', '入口'], ['map', '◎', '地図'], ['db', '▤', '銘柄'], ['log', '✎', '記録'], ['learn', '✦', '物語'], ['quiz', '✓', '学習']];
-function render() {
-  document.body.classList.toggle('story-mode', page === 'story');
-  document.querySelector('#topProgress').textContent = '修了 ' + state.done.length + '/' + LESSONS.length;
-  nav.innerHTML = tabs.map(t => '<button data-go="' + t[0] + '" class="' + (page === t[0] || page === 'story' && t[0] === 'learn' || RALLY_TAB[page] === t[0] ? 'active' : '') + '"><span>' + t[1] + '</span>' + t[2] + '</button>').join('');
-  app.innerHTML = ({ home, learn, story, person, brew, collection, regions: atlas, gallery, quiz, varieties, ...RALLY_PAGES }[page] || home)();
-}
+function render() { window.renderTravel(); }
 document.addEventListener('input', e => {
   if (e.target.id === 'search') { search = e.target.value; document.querySelector('#results').innerHTML = page === 'regions' ? regionCards() : page === 'varieties' ? styleCards() : bottleCards(); }
 });

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" data-kind="whisky">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -12,15 +12,33 @@
 <link rel="stylesheet" href="css/atelier.css">
 <link rel="stylesheet" href="css/rally.css">
 <title>ウイスキーのアトリエ</title>
+<meta name="description" content="地図と物語でウイスキー造りを学び、世界の産地を巡って学習スタンプを集めよう。飲酒は不要です。">
+<meta property="og:title" content="ウイスキーのアトリエ">
+<meta property="og:image" content="https://whisky-nu.vercel.app/assets/journey.webp">
+<link rel="canonical" href="https://whisky-nu.vercel.app/">
+<link rel="preload" as="image" href="assets/journey.webp">
+<link rel="stylesheet" href="css/journal.css">
+<link rel="stylesheet" href="css/journey.css">
+<link rel="stylesheet" href="css/settings.css">
+<link rel="stylesheet" href="css/fieldguide.css">
+<link rel="stylesheet" href="css/travel.css">
 </head>
 <body>
-<header><div class="brand"><div class="seal">麦</div><button data-go="home"><span><b>ウイスキーのアトリエ</b><small>WHISKY NO ATELIER</small></span></button></div><div class="progress" id="topProgress"></div></header>
+<header></header>
+<p id="storage-warning" role="alert" hidden></p>
 <main class="wrap" id="app"></main>
 <nav class="bottom" id="nav" aria-label="主メニュー"></nav>
+<noscript>学習を始めるにはJavaScriptを有効にしてください。</noscript>
 <script src="data/geo.js"></script>
 <script src="data/content.js"></script>
+<script src="data/journey.js"></script>
+<script src="data/catalog.js"></script>
 <script src="js/config.js"></script>
+<script src="js/journal.js"></script>
 <script src="js/rally.js"></script>
+<script src="js/fieldguide.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/travel.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
