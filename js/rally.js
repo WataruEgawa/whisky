@@ -254,8 +254,8 @@
   function brandRow(b) {
     const n = recs().filter(r => Journal.matches(r, b)).length;
     const place = countryName(b.country) + (b.region ? ' ・ ' + b.region : '');
-    return '<article class="brand-row"><div class="bmain"><span class="tag t-' + b.type + '">' + (TYPES[b.type] || '') + '</span>' + (n ? '<span class="tag drank">記録 ' + n + '</span>' : '') +
-      '<h3>' + esc(b.name) + '</h3><small>' + esc(b.producer) + ' ・ ' + esc(place) + '</small>' +
+    return '<article class="brand-row">' + Bottle.art(b.type, b.country) + '<div class="bmain"><span class="tag t-' + b.type + '">' + (TYPES[b.type] || '') + '</span>' + (n ? '<span class="tag drank">記録 ' + n + '</span>' : '') +
+      '<h3>' + esc(b.name) + '</h3>' + (b.name_en ? '<small class="jr-original">' + esc(b.name_en) + '</small>' : '') + '<small>' + esc(b.producer) + ' ・ ' + esc(place) + '</small>' +
       (b.styles && b.styles.length ? '<small class="grapes">' + esc(b.styles.join('・')) + '</small>' : '') +
       (b.description ? '<p>' + esc(b.description) + '</p>' : '') + '</div>' +
       btn('data-rdrink="' + b.id + '"', n ? 'もう一度記録' : '記録する', n ? '' : 'primary') + '</article>';
@@ -271,7 +271,7 @@
   function dbResults() {
     const words = ui.q.split(/[\s　]+/).map(norm).filter(Boolean);
     const list = cat.filter(b => (!ui.fc || b.country === ui.fc) && (!ui.ft || b.type === ui.ft) && words.every(w => hay(b).includes(w)));
-    return '<p class="note">' + list.length + ' 件' + (catStatus === 'error' ? '（端末内のデータを表示中）' + btn('data-rretry', '再接続') : '') + '</p>' +
+    return '<p class="note">' + list.length + ' 件 ・ ボトルは種類ごとのイメージです' + (catStatus === 'error' ? '（端末内のデータを表示中）' + btn('data-rretry', '再接続') : '') + '</p>' +
       (list.length ? '<div class="brand-list">' + list.slice(0, ui.limit).map(brandRow).join('') + '</div>' : '<div class="panel">見つかりませんでした。リストにないウイスキーも記録できます。</div>') +
       (list.length > ui.limit ? '<div class="actions">' + btn('data-rmore', 'さらに表示（残り ' + (list.length - ui.limit) + ' 件）') + '</div>' : '');
   }
@@ -279,81 +279,212 @@
     if (state.adult !== true) return ageGate();
     ensureCatalog();
     const opt = (v, t, sel) => '<option value="' + v + '"' + (sel === v ? ' selected' : '') + '>' + t + '</option>';
-    return head('ウイスキー銘柄データベース', 'WHISKY CATALOG') +
-      '<div class="search"><input id="wsearch" type="search" placeholder="銘柄・蒸溜所・産地・樽で検索" value="' + esc(ui.q) + '" aria-label="銘柄を検索">' +
+    return head('ウイスキーを探す', 'WHISKY CATALOG') +
+      '<div class="search catalogue-search"><input id="wsearch" type="search" placeholder="銘柄・蒸溜所・産地・樽で検索" value="' + esc(ui.q) + '" aria-label="銘柄を検索">' +
       '<select id="wfc" aria-label="国で絞り込む">' + opt('', 'すべての国', ui.fc) + COUNTRIES.map(c => opt(c.id, c.ja, ui.fc)).join('') + '</select>' +
       '<select id="wft" aria-label="タイプで絞り込む">' + opt('', 'すべてのタイプ', ui.ft) + Object.entries(TYPES).map(([k, v]) => opt(k, v, ui.ft)).join('') + '</select></div>' +
-      '<div id="wresults">' + dbResults() + '</div><div class="actions">' + btn('data-rnew=""', 'リストにないウイスキーを記録') + '</div>' +
+      '<div class="actions">' + btn('data-rnew=""', 'リストにないウイスキーを記録') + '</div><div id="wresults">' + dbResults() + '</div>' +
       '<p class="note">銘柄情報は各生産者の公開情報などをもとにした学習用の要約です。生産者とは関係ありません。</p>';
   }
 
   // ---------- record form ----------
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const option = (v, label, selected) => `<option value="${esc(v)}"${v === selected ? ' selected' : ''}>${esc(label)}</option>`;
+  const describe = r => [countryName(r.country), AREAS.get(r.area)?.ja, TYPES[r.type]].filter(Boolean).join(' ・ ');
+  const brandHint = b => window.WINE_GEO ? { grapes: (b.grapes || []).join('、').slice(0, 80) } :
+    { cask: (b.styles || []).filter(s => s.includes('樽')).join('、').slice(0, 80) };
+
   function openForm(form, back) {
-    // Keep the selected row stable even if the online catalogue is refreshed mid-edit.
+    // Keep the selected row stable even if the online catalogue refreshes mid-edit.
     const brand = form.brandId ? catIndex().get(form.brandId) || Journal.catalog.find(b => Journal.matches(form, b)) : null;
-    ui.form = { date: today(), rating: 0, memo: '', name: '', producer: '', country: '', area: '', type: 'single_malt', brandId: null, editId: null, ...form, brand };
-    ui.back = back || page; go('record');
+    ui.form = { date: today(), rating: 0, memo: '', name: '', producer: '', country: '', area: '', type: '',
+      brandId: null, editId: null, ...(brand && !form.editId ? brandHint(brand) : {}), ...form, brand };
+    ui.back = back || page;
+    ui.original = draftValue(ui.form);
+    go('record');
   }
+
   function syncForm() {
     const f = ui.form; if (!f) return;
-    const v = id => { const el = document.querySelector('#' + id); return el ? el.value : null; };
-    for (const [k, id] of [['name', 'rf-name'], ['producer', 'rf-prod'], ['country', 'rf-country'], ['area', 'rf-area'], ['type', 'rf-type'], ['date', 'rf-date'], ['memo', 'rf-memo']]) { const x = v(id); if (x !== null) f[k] = x; }
+    const ids = { name: 'name', producer: 'prod', country: 'country', area: 'area', type: 'type', date: 'date', memo: 'memo' };
+    for (const [key, suffix] of Object.entries(ids)) {
+      const el = document.getElementById('rf-' + suffix);
+      if (el) f[key] = el.value;
+    }
     Journal.sync(f);
-    if (f.area && (!AREAS.has(f.area) || AREAS.get(f.area).country !== f.country)) f.area = '';
+    if (AREAS.get(f.area)?.country !== f.country) f.area = '';
   }
+
+  // Opening a disclosure or toggling an unchanged rating isn't a pending edit.
+  function draftValue(f) {
+    const { brandId, name, producer, country, area, type, rating, date, memo } = f;
+    return JSON.stringify({ brandId, name, producer, country, area, type, rating, date, memo, ...Journal.values(f) });
+  }
+
+  function pendingEdit() {
+    if (page !== 'record' || !ui.form || !document.getElementById('rf-date')) return false;
+    syncForm();
+    return ui.original !== draftValue(ui.form);
+  }
+  window.addEventListener('beforeunload', event => {
+    if (!pendingEdit()) return;
+    event.preventDefault();
+    event.returnValue = true;
+  });
+
+  function areaField(f) {
+    const areas = byCountry.get(f.country)?.areas;
+    return areas?.length ? `<label>産地<select id="rf-area">${option('', '未選択・その他', f.area)}
+      ${areas.map(a => option(a.id, a.ja, f.area)).join('')}</select></label>` : '';
+  }
+
+  function suggest(value) {
+    const query = value.split(/[\s　]+/).map(norm).filter(Boolean);
+    const matches = query.length ? cat.filter(b => query.every(q => hay(b).includes(q))).slice(0, 4) : [];
+    document.getElementById('jr-suggestions').innerHTML = matches.length ?
+      `<small>候補を選ぶと銘柄情報を入力できます</small>` + matches.map(b => `<button data-rfill="${b.id}">
+        <b>${esc(b.name)}</b><small>${esc(describe(b))}</small></button>`).join('') : '';
+  }
+
+  function bottleField(f) {
+    const b = f.brand;
+    if (b) return `<div class="jr-brand">${Bottle.art(b.type, b.country)}<small>${esc(describe(b))}</small><h3>${esc(b.name)}</h3>
+      ${b.producer !== b.name ? `<small>${esc(b.producer)}</small>` : ''}<button data-runlink>銘柄を変更</button></div>`;
+    const producer = window.WINE_GEO ? '造り手' : '蒸溜所・メーカー';
+    return `<div><label>${Journal.label}名<input id="rf-name" maxlength="256" value="${esc(f.name)}"
+        placeholder="銘柄名だけで保存できます" autocomplete="off" required></label>
+      <div id="jr-suggestions"></div></div>
+      <details class="jr-fold" id="jr-origin"${f.originOpen || f.country ? ' open' : ''}>
+        <summary>${producer}・産地・種類</summary>
+        <div class="jr-inside">
+          <label>${producer}<input id="rf-prod" maxlength="256" value="${esc(f.producer)}"></label>
+          <label>国<select id="rf-country">${option('', '未選択', f.country)}
+            ${COUNTRIES.map(x => option(x.id, x.ja, f.country)).join('')}${option('other', 'その他の国', f.country)}</select></label>
+          <div id="jr-area">${areaField(f)}</div>
+          <label>種類<select id="rf-type">${option('', '未選択', f.type)}
+            ${Object.entries(TYPES).map(([k, v]) => option(k, v, f.type)).join('')}</select></label>
+        </div>
+      </details>`;
+  }
+
   function recordPage() {
+    if (state.adult !== true) return ageGate();
     const f = ui.form;
     if (!f) return dbPage();
-    if (state.adult !== true) return ageGate();
-    const b = f.brand;
-    const opt = (v, t, sel) => '<option value="' + esc(v) + '"' + (sel === v ? ' selected' : '') + '>' + esc(t) + '</option>';
-    const c = byCountry.get(f.country);
-    const who = b ? '<div class="panel"><span class="tag t-' + b.type + '">' + TYPES[b.type] + '</span><h3>' + esc(b.name) + '</h3><small>' + esc(b.producer) + ' ・ ' + esc(countryName(b.country) + (b.region ? ' ・ ' + b.region : '')) + '</small></div>' :
-      '<label>ウイスキー名<input id="rf-name" maxlength="120" value="' + esc(f.name) + '" placeholder="例：〇〇蒸溜所 12年"></label>' +
-      '<label>蒸溜所・メーカー（わかれば）<input id="rf-prod" maxlength="120" value="' + esc(f.producer) + '"></label>' +
-      '<label>国<select id="rf-country">' + opt('', '選んでください', f.country) + COUNTRIES.map(x => opt(x.id, x.ja, f.country)).join('') + opt('other', 'その他の国', f.country) + '</select></label>' +
-      (c && c.areas.length ? '<label>産地<select id="rf-area">' + opt('', 'わからない・その他', f.area) + c.areas.map(a => opt(a.id, a.ja, f.area)).join('') + '</select></label>' : '') +
-      '<label>タイプ<select id="rf-type">' + Object.entries(TYPES).map(([k, v]) => opt(k, v, f.type)).join('') + '</select></label>';
-    return head(f.editId ? '記録を編集' : '飲んだウイスキーを記録', 'TASTING NOTE') + '<div class="rform">' + who +
-      '<label>飲んだ日<input id="rf-date" type="date" max="' + today() + '" value="' + esc(f.date) + '"></label>' +
-      '<div class="rate-row"><span>おいしさ</span>' + [1, 2, 3, 4, 5].map(i => '<button class="star' + (i <= f.rating ? ' on' : '') + '" data-rrate="' + i + '" aria-label="' + i + '点">★</button>').join('') + '</div>' +
-      Journal.fields(f) + '<label>メモ<textarea id="rf-memo" maxlength="400" rows="3" placeholder="香り、味わい、飲み方（ストレート・ロック・ハイボール）など">' + esc(f.memo) + '</textarea></label>' +
-      '<div class="actions">' + btn('data-rsave', f.editId ? '保存する' : '記録を保存', 'primary') + btn('data-rcancel', 'やめる') + '</div></div>' + drinkNote;
+    return `<div class="jr-editor">${head(f.editId ? '記録を編集' : '一杯を記録', 'TASTING NOTE')}
+      <div class="rform">${bottleField(f)}${Journal.fields(f, today())}
+        <div class="jr-tools">${btn('data-rcancel', 'キャンセル')}${btn('data-rsave', f.editId ? '変更を保存' : '記録を保存', 'primary')}</div>
+      </div>${drinkNote}</div>`;
   }
-  function saveForm() {
-    syncForm();
-    const f = ui.form, b = f.brand;
-    const rec = b ? { brandId: b.id, name: b.name, producer: b.producer, country: b.country, area: b.area && AREAS.has(b.area) ? b.area : '', type: b.type }
-      : { brandId: null, name: f.name.trim(), producer: f.producer.trim(), country: f.country, area: f.area, type: f.type };
-    if (!rec.name) return toast('ウイスキー名を入れてください'), false;
-    if (!rec.country) return toast('国を選んでください'), false;
-    if (f.date && f.date > today()) return toast('今日以前の日付を選んでください'), false;
-    Object.assign(rec, { date: f.date || today(), rating: f.rating, memo: f.memo.trim().slice(0, 400) });
-    Object.assign(rec, Journal.values(f));
-    if (f.editId) { const i = recs().findIndex(r => r.id === f.editId); if (i >= 0) recs()[i] = { ...recs()[i], ...rec }; }
-    else recs().push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...rec });
-    save();
-    toast(f.editId ? '記録を更新しました' : '記録を保存しました');
-    ui.form = null;
-    go('log');
+
+  // Publish in-memory changes only after the entire save succeeds.
+  function commitRecords(records) {
+    try {
+      localStorage.setItem((window.WINE_GEO ? 'wine' : 'whisky') + '-atelier-v1', JSON.stringify({ ...state, records }));
+    } catch {
+      toast('保存できません。端末の空き容量とブラウザの保存設定をご確認ください。', true);
+      return false;
+    }
+    state.records = records;
+    ui.pair = null;
     return true;
   }
 
-  // ---------- log ----------
-  const byDate = (a, b) => (b.date || '').localeCompare(a.date || '') || (b.id > a.id ? 1 : -1);
-  function recordCard(r) {
-    const place = countryName(r.country) + (r.area && AREAS.has(r.area) ? ' ・ ' + AREAS.get(r.area).ja : '');
-    return '<article class="rec"><div><small>' + esc(r.date) + ' ・ ' + esc(place) + '</small><h3>' + esc(r.name) + '</h3>' + (r.producer ? '<small>' + esc(r.producer) + '</small>' : '') +
-      (r.rating ? '<div class="stars">' + '★'.repeat(r.rating) + '<span>' + '★'.repeat(5 - r.rating) + '</span></div>' : '') + Journal.summary(r) + (r.memo ? '<p>' + esc(r.memo) + '</p>' : '') + '</div>' +
-      '<div class="rec-actions">' + btn('data-redit="' + esc(r.id) + '"', '編集', 'secondary') + btn('data-rdel="' + esc(r.id) + '"', '削除', 'secondary') + '</div></article>';
+  function saveForm() {
+    syncForm();
+    const f = ui.form, b = f.brand;
+    const rec = b ? { brandId: b.id, name: b.name, producer: b.producer, country: b.country, area: AREAS.has(b.area) ? b.area : '', type: b.type }
+      : { brandId: null, name: f.name.trim(), producer: f.producer.trim(), country: f.country, area: f.area, type: f.type };
+    if (!rec.name) {
+      document.getElementById('rf-name').focus();
+      return toast(Journal.label + '名を入れてください');
+    }
+    if (f.date && (f.date > today() || !/^\d{4}-\d{2}-\d{2}$/.test(f.date))) return toast('今日以前の日付を選んでください');
+    Object.assign(rec, { date: f.date || today(), rating: f.rating, memo: f.memo.trim().slice(0, 400) }, Journal.values(f));
+    const rows = recs().slice();
+    if (f.editId) {
+      const i = rows.findIndex(r => r.id === f.editId);
+      if (i < 0) return toast('編集する記録が見つかりませんでした。');
+      rows[i] = { ...rows[i], ...rec };
+    } else rows.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ...rec });
+    if (!commitRecords(rows)) return;
+    toast(f.editId ? '記録を更新しました' : '記録を保存しました');
+    ui.form = null;
+    resetFilters();
+    go('log');
   }
+
+  // ---------- log ----------
+  const byDate = (a, b) => (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id);
+  const byRating = (a, b) => b.rating - a.rating || byDate(a, b);
+  const pageSize = 30;
+  function resetFilters() { ui.filter = { query: '', tag: '', sort: 'new', limit: pageSize }; }
+  resetFilters();
+
+  function recordCard(r) {
+    const id = esc(r.id);
+    const origin = describe(r);
+    const stars = r.rating ? `<div class="stars" aria-label="好み ${r.rating}点">${'★'.repeat(r.rating)}<span>${'★'.repeat(5 - r.rating)}</span></div>` : '';
+    const caption = `<small>${esc(r.date)}${origin ? '　' + esc(origin) : ''}</small>`;
+    const vintage = r[Journal.vintageKey];
+    const region = r.area || r.country;
+    return `<article class="rec jr-record"><div>
+      <div class="jr-bottle">${r.type ? Bottle.art(r.type, r.country) : ''}${caption}
+      <h3>${esc(r.name)}${vintage && !r.name.includes(vintage) ? ` <em>${esc(vintage)}</em>` : ''}</h3>
+      ${r.producer && r.producer !== r.name ? `<small>${esc(r.producer)}</small>` : ''}${stars}</div>
+      ${Journal.summary(r)}
+      </div><div class="rec-actions">
+      ${page === 'log' ? btn(`data-rrepeat="${id}"`, '同じ銘柄で記録') : ''}
+      ${page === 'log' && recs().length > 1 ? btn(`data-rcompare="${id}"`, '比較する') : ''}
+      ${page === 'log' && stopsById.has(region) ? btn(`data-stop="${esc(region)}"`, '産地を学ぶ') : ''}
+      ${btn(`data-redit="${id}"`, '編集') + btn(`data-rdel="${id}"`, '削除')}
+      </div></article>`;
+  }
+
+  function logResults() {
+    const { query, tag, sort, limit } = ui.filter;
+    const words = query.split(/[\s　]+/).map(norm).filter(Boolean);
+    const brands = words.length ? catIndex() : null;
+    const rows = recs().filter(r => {
+      if (tag && !r.aromas?.includes(tag)) return false;
+      if (sort === 'liked' && r.rating < 4) return false;
+      if (!words.length) return true;
+      const index = norm([r.name, brands.get(r.brandId)?.name_en, r.producer, r.memo, describe(r), r.date, ...(r.aromas || []), ...Journal.detailKeys.map(key => r[key])].join(' '));
+      return words.every(word => index.includes(word));
+    }).sort(sort === 'rating' ? byRating : byDate);
+    const clear = query || tag || sort !== 'new' ? btn('data-rclear', '条件をクリア') : '';
+    return `<div class="jr-count"><span role="status">${rows.length} 件の記録</span>${clear}</div>` +
+      (rows.length ? `<div class="jr-records">${rows.slice(0, limit).map(recordCard).join('')}</div>` : '<p class="panel">条件に合う記録がありません。</p>') +
+      (rows.length > limit ? btn('data-rnotes', 'さらに表示（残り ' + (rows.length - limit) + ' 件）') : '');
+  }
+
+  function logSearch() {
+    const { query, tag, sort } = ui.filter;
+    const options = [['new','新しい順'], ['rating','評価の高い順'], ['liked','★4以上']];
+    return `<div class="jr-search">
+      <input type="search" id="jr-query" aria-label="日記を検索" value="${esc(query)}" placeholder="銘柄・産地・メモなどで検索">
+      <select id="jr-tag" aria-label="香りで絞り込む">${option('', 'すべての香り', tag)}${Journal.tags.map(t => option(t, t, tag)).join('')}</select>
+      <select id="jr-sort" aria-label="並び順・評価で絞り込む">${options.map(([v, label]) => option(v, label, sort)).join('')}</select>
+    </div><div id="jr-results">${logResults()}</div>`;
+  }
+
+  function comparison() {
+    if (!ui.pair) return '';
+    const list = recs().slice().sort(byDate);
+    const pair = ui.pair.map(id => list.find(r => r.id === id));
+    return pair.every(Boolean) ? Journal.compare(list, pair, describe) : '';
+  }
+
   function logPage() {
     if (state.adult !== true) return ageGate();
-    const list = recs().slice().sort(byDate);
-    return head('わたしのウイスキー帖', list.length + ' NOTES') +
-      '<div class="actions">' + btn('data-go="db"', '銘柄から記録', 'primary') + btn('data-rnew=""', '手入力で記録') + '</div>' +
-      (list.length ? list.map(recordCard).join('') : '<div class="panel">まだ記録がありません。記録はこの端末だけに保存されます。</div>') + drinkNote;
+    const list = recs();
+    const empty = `<div class="jr-empty"><div>${[0, 2, 5].map(i => window.Senses?.art(i) || '').join('')}</div>
+      <h3>一杯の印象を、自分の言葉で。</h3>
+      <p>銘柄名だけで保存できます。香りの絵を選ぶと、その香りの解説も読めます。</p></div>`;
+    return head('わたしの' + Journal.label + '帖', list.length + (list.length === 1 ? ' NOTE' : ' NOTES')) +
+      `<div class="jr-actions">${btn('data-rnew=""', '＋ 記録する', 'primary')}${btn('data-go="db"', '銘柄から探す')}</div>` +
+      (list.length ? `<div id="jr-pair">${comparison()}</div>${Journal.insights(list)}${logSearch()}` : empty) +
+      '<p class="note">日記はこのブラウザだけに保存されます。機種変更前に設定からバックアップしてください。</p>' + drinkNote;
   }
 
   // ---------- toast ----------
@@ -367,7 +498,13 @@
 
   // ---------- events ----------
   function rallyClick(b, d) {
-    if (page === 'record' && ui.form && d.rsave === undefined) syncForm();
+    if (page === 'record' && (d.go || d.rcancel !== undefined)) {
+      if (pendingEdit() && !confirm('保存していない変更を破棄して移動しますか？')) return true;
+      ui.form = null;
+    }
+    if (d.rfill !== undefined || d.runlink !== undefined) syncForm();
+    // Direct entry from home still uses the same age check as the catalog.
+    if (d.rquick !== undefined) { openForm({}); return true; }
     if (d.rshare !== undefined) { window.shareJourney(); return true; }
     if (d.journeyNext !== undefined) {
       const next = nextStop(stamps());
@@ -405,14 +542,83 @@
     if (state.adult !== true) return false;
     if (d.rretry !== undefined) { fetchCatalog(); render(); return true; }
     if (d.rmore !== undefined) { ui.limit += 40; document.querySelector('#wresults').innerHTML = dbResults(); return true; }
+    if (d.rrepeat !== undefined) {
+      const previous = recs().find(r => r.id === d.rrepeat);
+      if (previous) {
+        // A new tasting can be a different vintage, bottling or cask.
+        const { name, producer, country, area, type, brandId } = previous;
+        openForm({ name, producer, country, area, type, brandId }, 'log');
+      }
+      return true;
+    }
     if (d.rdrink !== undefined) { openForm({ brandId: +d.rdrink }); return true; }
-    if (d.rnew !== undefined) { openForm({ country: d.rnew, area: d.rnewArea || '' }); return true; }
-    if (d.rrate !== undefined) { ui.form.rating = ui.form.rating === +d.rrate ? 0 : +d.rrate; render(); return true; }
+    if (d.rnew !== undefined) {
+      openForm({ country: d.rnew, area: d.rnewArea || '', name: page === 'db' ? ui.q.slice(0, 256) : '' });
+      return true;
+    }
+    if (d.rfill !== undefined) {
+      const brand = catIndex().get(+d.rfill);
+      if (!brand) return true;
+      const f = ui.form;
+      const changes = brandHint(brand);
+      for (const [k, v] of Object.entries(changes)) if (!f[k]) f[k] = v;
+      f.brandId = brand.id;
+      f.brand = brand;
+      render();
+      return true;
+    }
+    if (d.runlink !== undefined) {
+      const f = ui.form, b = f.brand;
+      // Drop only the inferred fields before changing to another bottle.
+      for (const [k, hint] of Object.entries(brandHint(b))) if (f[k] === hint) f[k] = '';
+      Object.assign(f, { brandId: null, brand: null, name: b.name, producer: b.producer, country: b.country,
+        area: b.area || '', type: b.type, originOpen: true });
+      render();
+      document.getElementById('rf-name').select();
+      return true;
+    }
+    if (d.rrate !== undefined) {
+      const n = ui.form.rating === +d.rrate ? 0 : +d.rrate;
+      ui.form.rating = n;
+      for (const star of document.querySelectorAll('[data-rrate]')) {
+        star.classList.toggle('on', +star.dataset.rrate <= n);
+        star.setAttribute('aria-pressed', String(+star.dataset.rrate === n));
+      }
+      return true;
+    }
     if (d.rsave !== undefined) { saveForm(); return true; }
-    if (d.rcancel !== undefined) { ui.form = null; go(ui.back && ui.back !== 'record' ? ui.back : 'db'); return true; }
+    if (d.rcancel !== undefined) { ui.form = null; go(ui.back && ui.back !== 'record' ? ui.back : 'log'); return true; }
     if (d.redit !== undefined) { const r = recs().find(x => x.id === d.redit); if (r) openForm({ ...r, editId: r.id }, 'log'); return true; }
     if (d.rdel !== undefined) {
-      if (confirm('この記録を削除しますか？')) { state.records = recs().filter(x => x.id !== d.rdel); save(); toast('削除しました'); render(); }
+      if (confirm('この記録を削除しますか？') && commitRecords(recs().filter(x => x.id !== d.rdel))) {
+        toast('削除しました');
+        render();
+      }
+      return true;
+    }
+    if (d.rnotes !== undefined) {
+      ui.filter.limit += pageSize;
+      document.getElementById('jr-results').innerHTML = logResults();
+      return true;
+    }
+    if (d.rclear !== undefined || d.raroma !== undefined) {
+      resetFilters();
+      ui.filter.tag = Journal.tags.includes(d.raroma) ? d.raroma : '';
+      ui.pair = null;
+      if (page !== 'log') go('log'); else render();
+      document.querySelector('.jr-search')?.scrollIntoView({ block: 'start' });
+      return true;
+    }
+    if (d.rcompare !== undefined || d.rclose !== undefined) {
+      const list = recs().slice().sort(byDate);
+      const first = list.find(r => r.id === d.rcompare);
+      const others = list.filter(r => r !== first);
+      const other = first && (others.find(r => first.name === r.name && first.producer === r.producer) || others[0]);
+      ui.pair = other ? [first.id, other.id] : null;
+      document.getElementById('jr-pair').innerHTML = comparison();
+      const panel = document.querySelector('.jr-comparison');
+      panel?.focus({ preventScroll: true });
+      (panel || document.querySelector('.jr-search'))?.scrollIntoView({ block: 'start' });
       return true;
     }
     return false;
@@ -423,11 +629,31 @@
     openStop(t.dataset.country || t.dataset.area);
   });
   document.addEventListener('input', e => {
+    if (e.target.id === 'rf-name') suggest(e.target.value);
+    if (e.target.id === 'jr-query') {
+      ui.filter.limit = pageSize;
+      ui.filter.query = e.target.value;
+      document.getElementById('jr-results').innerHTML = logResults();
+    }
     if (e.target.id === 'wsearch') { ui.q = e.target.value; ui.limit = 40; document.querySelector('#wresults').innerHTML = dbResults(); }
   });
   document.addEventListener('change', e => {
     if (e.target.id === 'wfc' || e.target.id === 'wft') { ui[e.target.id.slice(1)] = e.target.value; ui.limit = 40; document.querySelector('#wresults').innerHTML = dbResults(); }
-    if (e.target.id === 'rf-country') { syncForm(); render(); }
+    if (e.target.id === 'rf-country') {
+      syncForm();
+      document.getElementById('jr-area').innerHTML = areaField(ui.form);
+    }
+    if (e.target.id === 'jr-tag' || e.target.id === 'jr-sort') {
+      ui.filter.limit = pageSize;
+      ui.filter[e.target.id.slice(3)] = e.target.value;
+      document.getElementById('jr-results').innerHTML = logResults();
+    }
+    if (e.target.id === 'jr-compare-0' || e.target.id === 'jr-compare-1') {
+      const id = e.target.id;
+      ui.pair[+id.slice(-1)] = e.target.value;
+      document.getElementById('jr-pair').innerHTML = comparison();
+      document.getElementById(id).focus({ preventScroll: true });
+    }
   });
 
   function rallyHome() {

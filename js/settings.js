@@ -34,7 +34,7 @@
   // Only typed game data crosses devices. The age check and theme belong to this device.
   const rowTypes = wine ? ['red', 'white', 'rose', 'sparkling', 'sweet', 'fortified'] :
     ['single_malt', 'blended_malt', 'blended', 'grain', 'pot_still', 'bourbon', 'rye', 'tennessee', 'american'];
-  const tastes = ['aroma', 'body', 'finish', ...(wine ? ['sweetness', 'acidity'] : ['smoke', 'oak'])];
+  const tastes = ['aroma', 'body', 'finish', ...(wine ? ['sweetness', 'acidity', 'tannin'] : ['smoke', 'oak', 'sweetness'])];
   const countries = (wine ? window.WINE_GEO : window.WHISKY_GEO).countries;
   const spots = new Set(countries.flatMap(c => c.areas.length ? c.areas.map(a => a.id) : [c.id]));
   const number = (x, min, max) => Number.isSafeInteger(x) && x >= min && x <= max;
@@ -47,15 +47,16 @@
     Object.entries(x).every(([k, v]) => String(+k) === k && number(+k, 0, n - 1) && valid(v));
   function validRecord(r) {
     const country = countries.find(c => c.id === r?.country);
-    return shape(r, ['id','brandId','name','producer','country','area','type','date','rating','memo','place','taste']) &&
+    return shape(r, ['id','brandId','name','producer','country','area','type','date','rating','memo','taste','aromas',...Journal.detailKeys]) &&
       typeof r.id === 'string' && /^[a-z0-9_-]{1,80}$/i.test(r.id) &&
       (r.brandId === null || (Number.isSafeInteger(r.brandId) && r.brandId !== 0)) &&
       text(r.name, 256) && r.name.trim() && text(r.producer, 256) && text(r.memo, 400) &&
-      (country || r.country === 'other') && (r.area === '' || country?.areas.some(a => a.id === r.area)) &&
-      rowTypes.includes(r.type) && number(r.rating, 0, 5) &&
+      (country || r.country === 'other' || (r.country === '' && r.brandId === null)) && (r.area === '' || country?.areas.some(a => a.id === r.area)) &&
+      (rowTypes.includes(r.type) || (r.type === '' && r.brandId === null)) && number(r.rating, 0, 5) &&
       typeof r.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && Number.isFinite(Date.parse(r.date)) &&
       new Date(r.date).toISOString().slice(0, 10) === r.date &&
-      (r.place === undefined || text(r.place, 80)) &&
+      Journal.detailKeys.every(key => r[key] === undefined || text(r[key], 80)) &&
+      (r.aromas === undefined || sequence(r.aromas, tag => Journal.tags.includes(tag))) &&
       (r.taste === undefined || (shape(r.taste, tastes) && Object.values(r.taste).every(v => number(v, 1, 5))));
   }
   function parseBackup(raw) {
@@ -66,7 +67,8 @@
     const mission = x => number(x, 0, jobs.length - 1);
     const d = s?.draft, r = s?.storyResume;
     const ok = shape(file, ['app', 'version', 'data']) && file.app === slug && file.version === 1 &&
-      shape(s, ['done','applied','study','favorites','collection','draft','review','mastered','storyResume','best','records']) &&
+      shape(s, ['done','applied','study','favorites','collection','draft','review','mastered','storyResume','best','records','aromaDone','aromaReview']) &&
+      (s.aromaDone === undefined || indices(s.aromaDone, 12)) && (s.aromaReview === undefined || indices(s.aromaReview, 12)) &&
       indices(s.done, LESSONS.length) && indices(s.applied, LESSONS.length) && sequence(s.study, id => spots.has(id)) &&
       indices(s.favorites, (wine ? WINES : BOTTLES).length) &&
       scores(s.review, QUESTIONS.length, x => number(x, 0, Number.MAX_SAFE_INTEGER)) &&
@@ -85,9 +87,9 @@
     return s;
   }
   function snapshot() {
-    const { done, applied = [], study = [], favorites, collection, draft, review, mastered, storyResume, best, records = [] } = state;
+    const { done, applied = [], study = [], favorites, collection, draft, review, mastered, storyResume, best, records = [], aromaDone = [], aromaReview = [] } = state;
     return JSON.stringify({ app: slug, version: 1, data: {
-      done, applied, study, favorites, collection, draft, review, mastered, storyResume, best, records
+      done, applied, study, favorites, collection, draft, review, mastered, storyResume, best, records, aromaDone, aromaReview
     }});
   }
   function download(blob, name) {
