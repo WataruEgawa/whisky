@@ -11,7 +11,7 @@
   const dark = matchMedia('(prefers-color-scheme: dark)');
   const storageError = '端末に保存できません。ブラウザの保存設定と空き容量をご確認ください。';
   const invalidFile = 'このファイルは読み込めません。' + title + 'で書き出したJSONを選んでください。';
-  const ageInfo = '記録を含むデータの操作には、先に年齢確認が必要です。';
+  const ageInfo = '記録や「気になる」を含むデータの操作には、先に年齢確認が必要です。';
   const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
   let theme = read(themeKey);
   if (!Object.keys(themes).includes(theme)) theme = 'system';
@@ -45,6 +45,13 @@
   const indices = (x, n) => sequence(x, i => number(i, 0, n - 1));
   const scores = (x, n, valid) => x !== null && typeof x === 'object' && !Array.isArray(x) &&
     Object.entries(x).every(([k, v]) => String(+k) === k && number(+k, 0, n - 1) && valid(v));
+  // A catalogue row may have different IDs on the server and in the offline bundle.
+  function validBookmark(key) {
+    if (typeof key !== 'string' || key.length > 3200) return false;
+    const pair = JSON.parse(key);
+    return Array.isArray(pair) && pair.length === 2 && text(pair[0], 256) && pair[0].trim() &&
+      text(pair[1], 256) && JSON.stringify(pair) === key;
+  }
   function validRecord(r) {
     const country = countries.find(c => c.id === r?.country);
     return shape(r, ['id','brandId','name','producer','country','area','type','date','rating','memo','taste','aromas',...Journal.detailKeys]) &&
@@ -67,7 +74,9 @@
     const mission = x => number(x, 0, jobs.length - 1);
     const d = s?.draft, r = s?.storyResume;
     const ok = shape(file, ['app', 'version', 'data']) && file.app === slug && file.version === 1 &&
-      shape(s, ['done','applied','study','favorites','collection','draft','review','mastered','storyResume','best','records','aromaDone','aromaReview']) &&
+      shape(s, ['done','applied','study','favorites','collection','draft','review','mastered','storyResume','best','records','aromaDone','aromaReview','watchlist','daily']) &&
+      (s.daily === undefined || Daily.valid(s.daily)) &&
+      (s.watchlist === undefined || sequence(s.watchlist, validBookmark)) &&
       (s.aromaDone === undefined || indices(s.aromaDone, 12)) && (s.aromaReview === undefined || indices(s.aromaReview, 12)) &&
       indices(s.done, LESSONS.length) && indices(s.applied, LESSONS.length) && sequence(s.study, id => spots.has(id)) &&
       indices(s.favorites, (wine ? WINES : BOTTLES).length) &&
@@ -87,9 +96,9 @@
     return s;
   }
   function snapshot() {
-    const { done, applied = [], study = [], favorites, collection, draft, review, mastered, storyResume, best, records = [], aromaDone = [], aromaReview = [] } = state;
+    const { done, applied = [], study = [], favorites, collection, draft, review, mastered, storyResume, best, records = [], aromaDone = [], aromaReview = [], watchlist = [], daily } = state;
     return JSON.stringify({ app: slug, version: 1, data: {
-      done, applied, study, favorites, collection, draft, review, mastered, storyResume, best, records, aromaDone, aromaReview
+      done, applied, study, favorites, collection, draft, review, mastered, storyResume, best, records, aromaDone, aromaReview, watchlist, daily
     }});
   }
   function download(blob, name) {
@@ -102,7 +111,7 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
   }
   function exportData() {
-    if (state.records?.length && state.adult !== true) return notify(ageInfo);
+    if ((state.records?.length || state.watchlist?.length) && state.adult !== true) return notify(ageInfo);
     const raw = snapshot();
     try { parseBackup(raw); } catch { return notify('保存内容を確認できません。現在のデータは変更していません。'); }
     download(new Blob([raw], { type: 'application/json' }), slug + '-' + new Date().toISOString().slice(0, 10) + '.json');
@@ -111,10 +120,10 @@
   function restore(raw, undo) {
     let next;
     try { next = parseBackup(raw); } catch { return notify(invalidFile); }
-    if (state.adult !== true && (next.records.length || state.records?.length)) return notify(ageInfo);
+    if (state.adult !== true && (next.records.length || state.records?.length || next.watchlist?.length || state.watchlist?.length)) return notify(ageInfo);
     const question = undo ? '読み込み前に戻します。読み込み後の変更は失われます。' :
       '現在のデータを置き換えます。直前の状態には一度だけ戻せます。';
-    if (!confirm(question + '\n修了 ' + next.done.length + '章、スタンプ ' + next.study.length + '個、記録 ' + next.records.length + '件を復元しますか？')) return;
+    if (!confirm(question + '\n修了 ' + next.done.length + '章、スタンプ ' + next.study.length + '個、記録 ' + next.records.length + '件、気になる ' + (next.watchlist?.length || 0) + '件を復元しますか？')) return;
     const old = snapshot(), previous = read(undoKey);
     if (typeof state.adult === 'boolean') next.adult = state.adult;
     try {
@@ -203,7 +212,7 @@
       '<section class="panel"><h3>旅の記念カード</h3><p>学習スタンプの数と修了した章の数を画像にします。日記の内容は含まれません。</p>' +
       '<div class="at-pref-actions">' + action('png', '画像を保存', true) + (navigator.share ? action('share', 'シェアする') : '') +
       action('link', 'リンクをコピー') + '</div></section>' +
-      '<section class="panel"><h3>バックアップ</h3><p>進み具合と日記はこのブラウザに保存されます。機種変更の前にJSONファイルを書き出してください。メモも含まれるため、ファイルの取り扱いにご注意ください。</p>' +
+      '<section class="panel"><h3>バックアップ</h3><p>進み具合と日記、「気になる」はこのブラウザに保存されます。機種変更の前にJSONファイルを書き出してください。メモも含まれるため、ファイルの取り扱いにご注意ください。</p>' +
       '<div class="at-pref-actions">' + action('export', '書き出す', true) + action('import', '読み込む') +
       '<input type="file" accept=".json,application/json" id="at-upload" aria-label="バックアップファイル" hidden>' +
       (read(undoKey) ? action('undo', '読み込み前に戻す') : '') + '</div></section>' +
