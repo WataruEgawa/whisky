@@ -103,8 +103,76 @@
       (more ? `<details class="jr-details"><summary>詳しい記録</summary><dl>${more}</dl></details>` : '');
   }
 
-  // Never infer preference from a single rating. Counts refer to tagged notes.
+  // Average each axis over just the notes where it was scored. Never close a
+  // polygon across a missing dimension or interpret an empty value as zero.
+  function tasteStats(records) {
+    const points = axes.map(([, title]) => ({ title, sum: 0, count: 0, mean: null }));
+    let notes = 0;
+    for (const record of records) {
+      let scored = false;
+      axes.forEach(([key], i) => {
+        const score = rating(record.taste?.[key]);
+        if (!score) return;
+        points[i].sum += score;
+        points[i].count++;
+        scored = true;
+      });
+      if (scored) notes++;
+    }
+    for (const point of points) if (point.count) point.mean = point.sum / point.count;
+    return { points, notes, complete: notes >= 2 && points.every(p => p.count) };
+  }
+
+  function radar(all, liked) {
+    // The five hexagons correspond to the five intensity levels.
+    const xy = (i, score) => {
+      const angle = i * Math.PI / 3, r = score * 14;
+      return [Math.sin(angle) * r, -Math.cos(angle) * r].map(v => v.toFixed(2));
+    };
+    const polygon = (cls, points) => `<polygon class="${cls}" points="${points.map((v, i) => xy(i, v).join(',')).join(' ')}"/>`;
+    const grid = [1, 2, 3, 4, 5].map(level => polygon('jr-ring', axes.map(() => level))).join('');
+    const spokes = axes.map((_, i) => `<path d="M0,0 L${xy(i, 5).join(',')}"/>`).join('');
+    const labels = all.points.map(({ title, mean }, i) => {
+      const x = [0, 100, 100, 0, -100, -100][i], y = [-98, -42, 36, 89, 36, -42][i];
+      return `<text x="${x}" y="${y}">${title}<tspan x="${x}" dy="17">${mean.toFixed(1)}</tspan></text>`;
+    }).join('');
+    const vertices = all.points.map(({ mean }, i) => {
+      const [x, y] = xy(i, mean);
+      return `<circle cx="${x}" cy="${y}" r="3.4"/>`;
+    }).join('');
+    return `<svg viewBox="-134 -115 268 230" class="jr-radar" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="var(--line)">${grid}${spokes}</g>
+      ${polygon('jr-overall', all.points.map(p => p.mean))}
+      ${liked?.complete ? polygon('jr-liked', liked.points.map(p => p.mean)) : ''}
+      ${vertices}${labels}</svg>`;
+  }
+
+  function tasteProfile(list) {
+    const all = tasteStats(list);
+    if (!all.notes) return '';
+    const subset = tasteStats(list.filter(r => rating(r.rating) >= 4));
+    const liked = subset.notes >= 2 && subset.notes < all.notes ? subset : null;
+    const cell = p => p.count ? `<td>${p.mean.toFixed(1)} <small>（${p.count}件）</small></td>` : '<td>未評価</td>';
+    const rows = all.points.map((p, i) => p.count ?
+      `<tr><th scope="row">${p.title}</th>${cell(p)}${liked ? cell(liked.points[i]) : ''}</tr>` : '').join('');
+    const table = `<table aria-label="味わいの平均と項目別の記録数"><thead><tr>
+      <th scope="col">項目</th><th scope="col">全体</th>${liked ? '<th scope="col">★4以上</th>' : ''}
+      </tr></thead><tbody>${rows}</tbody></table>`;
+    return `<section class="jr-profile" aria-label="味わいの平均">
+      <div><small>TASTING PROFILE</small><h3>味わいの平均</h3>
+      <p>日記全体のうち、味わいを記録した${all.notes}件を集計。各項目は5段階で、未評価を除きます。</p>
+      ${all.complete && liked?.complete ? `<div class="jr-legend"><span>全体</span><span>★4以上（${liked.notes}件）</span></div>` : ''}
+      </div>
+      ${all.complete ? radar(all, liked) + `<details><summary>項目別の平均と件数</summary>${table}</details>` : table}
+    </section>`;
+  }
+
   function insights(list) {
+    return tasteProfile(list) + aromaInsights(list);
+  }
+
+  // Never infer preference from a single rating. Counts refer to tagged notes.
+  function aromaInsights(list) {
     const tagged = list.filter(r => aromas(r).length);
     if (!tagged.length) return '';
     const liked = tagged.filter(r => r.rating >= 4);

@@ -173,3 +173,33 @@
 @media(max-width:375px) {
   .jr-insights .jr-top {width:100%;justify-content:space-evenly}
 }
+
+/* Diary-wide profile. The numeric breakdown remains available without SVG. */
+.jr-profile {display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:10px 20px;padding:clamp(12px,2vw,22px);margin-bottom:16px;background:var(--paper);border:1px solid var(--line);border-radius:6px;--compare:#207068}
+[data-theme=dark] .jr-profile {--compare:#80d6c6}
+.jr-profile>div>small {font:600 12px Georgia,serif;letter-spacing:.12em;color:var(--accent)}
+.jr-profile h3 {font-size:18px;margin:4px 0}
+.jr-profile p {font:13px/1.65 var(--sans);margin:0;color:var(--muted)}
+.jr-radar {display:block;width:min(100%,264px);height:auto;margin:auto}
+.jr-radar polygon {stroke-linejoin:round}
+.jr-radar text {text-anchor:middle;font:600 13px var(--sans);fill:var(--ink)}
+.jr-radar tspan {font:700 16px Georgia,serif;fill:var(--accent)}
+.jr-radar circle {fill:var(--accent);stroke:var(--paper);stroke-width:1.2}
+.jr-radar .jr-overall {fill:var(--accent);fill-opacity:.16;stroke:var(--accent);stroke-width:2.2}
+.jr-radar .jr-liked {fill:none;stroke:var(--compare);stroke-width:2.2;stroke-dasharray:4 3}
+.jr-legend {display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px;font:13px var(--sans)}
+.jr-legend span {display:inline-flex;align-items:center;gap:6px}
+.jr-legend span::before {content:'';width:22px;border-top:3px solid var(--accent)}
+.jr-legend span+span::before {border-color:var(--compare);border-top-style:dashed}
+.jr-profile summary {border-top:1px solid var(--line);padding:12px 0 8px;cursor:pointer;font:600 14px/1.7 var(--sans);color:var(--accent)}
+.jr-profile table {width:100%;border-collapse:collapse;text-align:right;font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.jr-profile :is(th,td) {padding:6px 0;border-bottom:1px solid var(--line)}
+.jr-profile th:first-child {text-align:left;font-weight:500}
+.jr-profile td {font-weight:650}
+.jr-profile td small {font-size:12px;color:var(--muted);font-weight:400;white-space:nowrap}
+@media(min-width:680px) {
+  .jr-profile {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+  .jr-profile .jr-radar {grid-area:1/2/3/3}
+  .jr-profile>div:first-child {align-self:end}
+  .jr-profile details {align-self:start}
+}

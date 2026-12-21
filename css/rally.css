@@ -109,3 +109,20 @@
   .stamp{width:92px;height:92px}
   .country-grid,.area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Saved brands are independent of the learning gallery and journal. */
+.brand-tools{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.brand-tools button,.brand-mark,.brand-region{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;font:600 .88rem/1.4 var(--sans);border:none;background:transparent;color:var(--muted);padding:7px 12px;border-radius:6px}
+.brand-tools button[aria-pressed=true],.brand-mark[aria-pressed=true]{color:var(--accent);background:var(--accent-bg)}
+.brand-tools button[data-rclearsearch]{margin-inline-start:auto;text-decoration:underline;text-underline-offset:3px;font-weight:400}
+.brand-mark{width:44px;float:right;margin:-6px -5px 3px 5px;color:var(--accent)}
+.brand-row .brand-region{color:var(--accent);padding:0;font-size:.85rem;min-height:42px;text-decoration:underline;text-underline-offset:3px}
+.brand-tools svg,.brand-mark svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.brand-tools svg{width:16px}
+.brand-tools [aria-pressed=true] svg,.brand-mark[aria-pressed=true] svg{fill:currentColor}
+.brand-missing{overflow-wrap:anywhere}
+.brand-missing p{font-size:.87rem;margin-bottom:0}
+@media(max-width:420px){
+ .brand-tools button{font-size:.81rem;padding-inline:6px;gap:3px}
+ .brand-tools{gap:2px}
+}

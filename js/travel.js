@@ -5,6 +5,7 @@
   const wine = !!window.WINE_GEO;
   const icons = {
     find: 'M17 17l5 5M19 10.5A8.5 8.5 0 112 10.5a8.5 8.5 0 0117 0',
+    mark: 'M6 3h12v18l-6-4-6 4z',
     book: 'M6 2h14v20H6a3 3 0 01-3-3V5a3 3 0 013-3zM3 19c0-2 1-3 3-3h14M8 6h7M8 10h5',
     home: 'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',
     map: 'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6 3V5',
@@ -86,6 +87,7 @@
   function cover() {
     const count = state.adult === true && Array.isArray(state.records) ? state.records.length : 0;
     const learner = state.adult === false;
+    const saved = state.adult === true ? state.watchlist?.length || 0 : 0;
     return `<section class="desk-cover">
       <img src="assets/desk.webp" fetchpriority="high" alt="">
       <div><small>${wine ? 'WINE' : 'WHISKY'}　/　${learner ? 'FIELD GUIDE' : 'TASTING NOTES'}</small>
@@ -96,8 +98,9 @@
     </section>
     <div class="desk-shortcuts">${learner ?
       `<button data-go="learn">${icon('learn')}物語を読む</button><button data-go="map">${icon('map')}産地を巡る</button>` :
-      `<button data-go="db">${icon('find')}銘柄を探す</button>
-      <button data-go="log">${icon('book')}日記を開く${count ? '〈' + count + '〉' : ''}</button>`}
+      `<button ${state.adult === true ? 'data-rall' : 'data-go="db"'}>${icon('find')}銘柄を探す</button>
+      ${saved ? `<button data-rsaved>${icon('mark')}気になる ${saved}</button>` : ''}
+      <button data-go="log">${icon('book')}${saved ? '日記' : '日記を開く'}${count ? '〈' + count + '〉' : ''}</button>`}
     </div>`;
   }
 
@@ -121,7 +124,7 @@
   }
 
   function desk() {
-    return cover() + aromaIndex() + readingRoom() + voyage() +
+    return cover() + Daily.card() + aromaIndex() + readingRoom() + voyage() +
       '<div class="desk-title"><h2>' + label + '造りを学ぶ</h2><button data-go="learn">全12章' + icon('next') + '</button></div>' +
       progress() + studyActions() +
       '<div class="desk-title"><h2>アトリエの仲間</h2><button data-go="collection">' + (wine ? '作品棚' : '熟成庫') + icon('next') + '</button></div>' +
@@ -134,11 +137,11 @@
   window.renderTravel = () => {
     document.body.classList.toggle('story-mode', page === 'story');
     const active = page === 'passport' ? page : ['db','record','gallery'].includes(page) ? 'log' :
-      ['senses','label','guide','quiz','person','varieties','regions','brew','collection','story'].includes(page) ? 'learn' : RALLY_TAB[page] || page;
+      ['daily','senses','label','guide','quiz','person','varieties','regions','brew','collection','story'].includes(page) ? 'learn' : RALLY_TAB[page] || page;
     nav.innerHTML = tabs.map(([to, name]) => '<button data-go="' + to + '"' +
       (active === to ? ' class="active" aria-current="page"' : '') + '>' + icon(to) + name + '</button>').join('');
-    const pages = { home: desk, senses: Senses.page, label: LabelGuide.page,
-      learn: () => aromaIndex() + readingRoom() + head(label + '造りを学ぶ', 'ATELIER') + progress() + studyActions() + learn(), story, person, brew, collection, regions: atlas,
+    const pages = { home: desk, daily: Daily.page, senses: Senses.page, label: LabelGuide.page,
+      learn: () => Daily.card() + progress() + studyActions() + readingRoom() + aromaIndex() + learn(), story, person, brew, collection, regions: atlas,
       gallery: () => state.adult === true ? gallery() : journeyAgeGate(), quiz, varieties, guide: fieldGuide, settings: atelierSettings, ...RALLY_PAGES };
     const diaryLinks = ['log', 'db', 'gallery'].includes(page) && state.adult === true ?
       '<div class="tr-links diary-tabs">' + [['log','日記'],['db','銘柄検索'],['gallery','図鑑']].map(([to,name]) => btn('data-go="' + to + '"',name,page === to ? 'primary' : '')).join('') + '</div>' : '';

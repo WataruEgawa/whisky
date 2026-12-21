@@ -15,7 +15,7 @@
   const shortName = s => s.replace(/（.*?）/g, '');
 
   // ---------- UI state (not saved) ----------
-  const ui = { view: 'world', country: null, area: null, q: '', fc: '', ft: '', limit: 40, form: null, back: 'db' };
+  const ui = { view: 'world', country: null, area: null, q: '', fc: '', ft: '', saved: false, limit: 40, form: null, back: 'db' };
   const recs = () => (state.records = Array.isArray(state.records) ? state.records : []);
 
   // ---------- catalog (Supabase, cached in localStorage) ----------
@@ -62,8 +62,8 @@
       mapsState = 'loading';
       const s = document.createElement('script');
       s.src = 'data/maps.js';
-      s.onload = () => { mapsState = 'ok'; if (page === 'map' || page === 'country') render(); };
-      s.onerror = () => { mapsState = 'error'; if (page === 'map' || page === 'country') render(); };
+      s.onload = () => { mapsState = 'ok'; if (page === 'map' || page === 'country' || page === 'daily') render(); };
+      s.onerror = () => { mapsState = 'error'; if (page === 'map' || page === 'country' || page === 'daily') render(); };
       document.head.appendChild(s);
     }
     return null;
@@ -251,13 +251,65 @@
   function brandList(list) {
     return '<div class="brand-list">' + list.map(brandRow).join('') + '</div>';
   }
+  // A Supabase ID and the same row's bundled ID are different. Store the pair instead.
+  const bookmarkKey = b => JSON.stringify([b.name, b.producer]);
+  const watchlist = () => Array.isArray(state.watchlist) ? state.watchlist : [];
+  const markIcon = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17l-7-5-7 5z"/></svg>';
+  function bookmarkButton(b) {
+    const key = bookmarkKey(b), saved = watchlist().includes(key);
+    return '<button type="button" class="brand-mark" data-rbookmark="' + esc(key) +
+      '" aria-pressed="' + saved + '" aria-label="' + esc(b.name) + 'を気になるに保存">' + markIcon + '</button>';
+  }
+  function toggleBookmark(button) {
+    const key = button.dataset.rbookmark, saved = watchlist().includes(key);
+    const next = saved ? watchlist().filter(k => k !== key) : [key, ...watchlist()];
+    try {
+      localStorage.setItem((window.WINE_GEO ? 'wine' : 'whisky') + '-atelier-v1', JSON.stringify({ ...state, watchlist: next }));
+    } catch {
+      return toast('保存できません。端末の空き容量とブラウザの保存設定をご確認ください。');
+    }
+    state.watchlist = next;
+    if (page === 'db' && ui.saved) {
+      const buttons = [...document.querySelectorAll('#wresults [data-rbookmark]')];
+      const index = buttons.indexOf(button);
+      document.getElementById('wresults').innerHTML = dbResults();
+      const after = document.querySelectorAll('#wresults [data-rbookmark]');
+      (after[index] || after[index - 1] || document.querySelector('[data-rsaved]')).focus({ preventScroll: true });
+    } else button.setAttribute('aria-pressed', String(!saved));
+    const counter = document.getElementById('watch-count');
+    if (counter) counter.textContent = next.length;
+    toast(saved ? '「気になる」から外しました' : '「気になる」に保存しました');
+  }
+  function savedBrands() {
+    const index = new Map([...Journal.catalog, ...cat].map(b => [bookmarkKey(b), b]));
+    return watchlist().flatMap(key => {
+      if (index.has(key)) return [index.get(key)];
+      // Keep a removed or temporarily unavailable bookmark visible and removable.
+      try {
+        const [name, producer] = JSON.parse(key);
+        return [{ name, producer, missing: true }];
+      } catch { return []; }
+    });
+  }
+  function catalogTools() {
+    return '<div class="brand-tools">' +
+      '<button data-rall aria-pressed="' + !ui.saved + '">すべて</button>' +
+      '<button data-rsaved aria-pressed="' + ui.saved + '">' + markIcon +
+      '気になる <span id="watch-count">' + watchlist().length + '</span></button>' +
+      '<button data-rclearsearch>条件をクリア</button></div>';
+  }
   function brandRow(b) {
+    if (b.missing) return '<article class="panel brand-missing">' + bookmarkButton(b) + '<b>' + esc(b.name) + '</b> ・ ' + esc(b.producer) +
+      '<p>この銘柄の詳細は現在取得できません。</p></article>';
+    const region = AREAS.has(b.area) ? b.area : b.country;
+    const learn = page === 'db' && stopsById.has(region) ?
+      '<button class="brand-region" data-stop="' + esc(region) + '">' + esc(shortName(stopsById.get(region).ja)) + 'の産地を学ぶ ›</button>' : '';
     const n = recs().filter(r => Journal.matches(r, b)).length;
     const place = countryName(b.country) + (b.region ? ' ・ ' + b.region : '');
-    return '<article class="brand-row">' + Bottle.art(b.type, b.country) + '<div class="bmain"><span class="tag t-' + b.type + '">' + (TYPES[b.type] || '') + '</span>' + (n ? '<span class="tag drank">記録 ' + n + '</span>' : '') +
+    return '<article class="brand-row">' + Bottle.art(b.type, b.country) + '<div class="bmain">' + bookmarkButton(b) + '<span class="tag t-' + b.type + '">' + (TYPES[b.type] || '') + '</span>' + (n ? '<span class="tag drank">記録 ' + n + '</span>' : '') +
       '<h3>' + esc(b.name) + '</h3>' + (b.name_en ? '<small class="jr-original">' + esc(b.name_en) + '</small>' : '') + '<small>' + esc(b.producer) + ' ・ ' + esc(place) + '</small>' +
       (b.styles && b.styles.length ? '<small class="grapes">' + esc(b.styles.join('・')) + '</small>' : '') +
-      (b.description ? '<p>' + esc(b.description) + '</p>' : '') + '</div>' +
+      (b.description ? '<p>' + esc(b.description) + '</p>' : '') + learn + '</div>' +
       btn('data-rdrink="' + b.id + '"', n ? 'もう一度記録' : '記録する', n ? '' : 'primary') + '</article>';
   }
 
@@ -270,7 +322,8 @@
   }
   function dbResults() {
     const words = ui.q.split(/[\s　]+/).map(norm).filter(Boolean);
-    const list = cat.filter(b => (!ui.fc || b.country === ui.fc) && (!ui.ft || b.type === ui.ft) && words.every(w => hay(b).includes(w)));
+    const list = (ui.saved ? savedBrands() : cat).filter(b => (!ui.fc || b.country === ui.fc) && (!ui.ft || b.type === ui.ft) && words.every(w => hay(b).includes(w)));
+    if (ui.saved && !watchlist().length) return '<div class="panel">気になる銘柄のしおりを押すと、ここに保存されます。<div class="actions">' + btn('data-rall', '銘柄を探す') + '</div></div>';
     return '<p class="note">' + list.length + ' 件 ・ ボトルは種類ごとのイメージです' + (catStatus === 'error' ? '（端末内のデータを表示中）' + btn('data-rretry', '再接続') : '') + '</p>' +
       (list.length ? '<div class="brand-list">' + list.slice(0, ui.limit).map(brandRow).join('') + '</div>' : '<div class="panel">見つかりませんでした。リストにないウイスキーも記録できます。</div>') +
       (list.length > ui.limit ? '<div class="actions">' + btn('data-rmore', 'さらに表示（残り ' + (list.length - ui.limit) + ' 件）') + '</div>' : '');
@@ -280,7 +333,7 @@
     ensureCatalog();
     const opt = (v, t, sel) => '<option value="' + v + '"' + (sel === v ? ' selected' : '') + '>' + t + '</option>';
     return head('ウイスキーを探す', 'WHISKY CATALOG') +
-      '<div class="search catalogue-search"><input id="wsearch" type="search" placeholder="銘柄・蒸溜所・産地・樽で検索" value="' + esc(ui.q) + '" aria-label="銘柄を検索">' +
+      catalogTools() + '<div class="search catalogue-search"><input id="wsearch" type="search" placeholder="銘柄・蒸溜所・産地・樽で検索" value="' + esc(ui.q) + '" aria-label="銘柄を検索">' +
       '<select id="wfc" aria-label="国で絞り込む">' + opt('', 'すべての国', ui.fc) + COUNTRIES.map(c => opt(c.id, c.ja, ui.fc)).join('') + '</select>' +
       '<select id="wft" aria-label="タイプで絞り込む">' + opt('', 'すべてのタイプ', ui.ft) + Object.entries(TYPES).map(([k, v]) => opt(k, v, ui.ft)).join('') + '</select></div>' +
       '<div class="actions">' + btn('data-rnew=""', 'リストにないウイスキーを記録') + '</div><div id="wresults">' + dbResults() + '</div>' +
@@ -540,6 +593,17 @@
     }
     if (d.rview !== undefined) { ui.view = d.rview; render(); return true; }
     if (state.adult !== true) return false;
+    if (d.rbookmark !== undefined) { toggleBookmark(b); return true; }
+    if (d.rall !== undefined || d.rsaved !== undefined || d.rclearsearch !== undefined) {
+      if (d.rclearsearch === undefined) ui.saved = d.rsaved !== undefined;
+      Object.assign(ui, { q: '', fc: '', ft: '', limit: 40 });
+      if (page !== 'db') go('db');
+      else {
+        render();
+        document.querySelector(d.rclearsearch !== undefined ? '#wsearch' : ui.saved ? '[data-rsaved]' : '[data-rall]')?.focus({ preventScroll: true });
+      }
+      return true;
+    }
     if (d.rretry !== undefined) { fetchCatalog(); render(); return true; }
     if (d.rmore !== undefined) { ui.limit += 40; document.querySelector('#wresults').innerHTML = dbResults(); return true; }
     if (d.rrepeat !== undefined) {
@@ -662,6 +726,7 @@
       '<div class="actions">' + advance(stamps()) + btn('data-go="passport"', 'スタンプ帳を見る') + '</div></section>';
   }
 
+  window.journeyMap = maps;
   window.journeyStats = journeyStats;
   window.journeyAgeGate = ageGate;
   window.RALLY_PAGES = { passport: passportPage, age: ageGate, map: mapPage, country: countryPage, area: areaPage, db: dbPage, record: recordPage, log: logPage };

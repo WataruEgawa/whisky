@@ -144,22 +144,22 @@
     round.options = q < size ? shuffle([q, ...shuffle(ids.filter(i => i !== q)).slice(0, 2)]) : shuffle([0, 1, 2]);
   }
 
+  function record(q, correct) {
+    const known = new Set(done()), pending = new Set(missed());
+    if (correct) { pending.delete(q); known.add(q); }
+    else pending.add(q);
+    state.aromaDone = [...known];
+    state.aromaReview = [...pending];
+  }
+
   function answer(pick) {
     if (!round || round.picked !== null || !round.options.includes(pick)) return;
     round.picked = pick;
     const q = round.deck[round.index];
     const correct = pick === (q < size ? q : 0);
-    const known = new Set(done()), pending = new Set(missed());
-    if (correct) {
-      round.hits++;
-      pending.delete(q);
-      known.add(q);
-    } else {
-      round.errors.push(q);
-      pending.add(q);
-    }
-    state.aromaDone = [...known];
-    state.aromaReview = [...pending];
+    if (correct) round.hits++;
+    else round.errors.push(q);
+    record(q, correct);
     save();
     render();
     const feedback = document.querySelector('.sense-feedback');
@@ -232,5 +232,5 @@
     document.querySelector('.senses h1')?.focus({preventScroll:true});
   }, true);
 
-  window.Senses = { page: renderPage, labels, art, progress };
+  window.Senses = { page: renderPage, labels, art, progress, cards, record };
 })();

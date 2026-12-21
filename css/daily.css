@@ -1,0 +1,68 @@
+/* The daily entry lives in the same place on the cover and the learning desk. */
+.day-link{width:100%;display:flex;align-items:center;gap:16px;padding:0 18px 0 0;text-align:left;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--paper);color:var(--ink);margin:16px auto}
+.day-link:first-child{margin-top:0}
+.day-link .chapter-scene{width:86px;flex:none;border-radius:0}
+.day-link strong{font:700 1.2rem/1.6 var(--serif);letter-spacing:.05em}
+.day-link small{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
+.day-cta{margin-left:auto;display:flex;gap:8px;align-items:center;color:var(--accent);font-weight:bold;font-size:.9rem}
+.day-cta span{font:1.6em/1 Georgia}
+.day-link+.tr-progress{margin-top:24px}
+.tr-study+.desk-reads{margin-top:14px}
+.desk-shortcuts:has([data-rsaved]){grid-template-columns:repeat(3,minmax(0,1fr))}
+.daily{max-width:660px;margin:auto;color:var(--ink);line-height:1.7}
+.daily h1,.daily h2,.daily p{margin:0}
+.daily h1{font:700 clamp(1.2rem,4.6vw,1.65rem)/1.55 var(--serif);letter-spacing:.02em}
+.daily small{color:var(--accent);font-weight:700;letter-spacing:.06em}
+.daily button:not(.btn){background:transparent;border:none;min-height:44px;color:var(--accent);font-weight:600;padding:0}
+.day-top,.day-track,.day-prompt,.day-result article{display:flex;align-items:center;gap:14px}
+.day-top{justify-content:space-between;font-size:.88rem}
+.day-track{gap:6px;margin:6px 0 20px}
+.day-track i{height:4px;flex:1;background:var(--line)}
+.day-track .on{background:var(--accent)}
+.day-prompt{padding-block:4px 16px}
+.day-prompt>span{width:clamp(78px,18vw,110px);border-radius:5px;flex:none}
+.day-map{display:block;width:100%;max-height:178px;background:#dcece8;fill:#b9cabc;border-radius:5px;margin-bottom:14px}
+.day-pin{color:var(--brand)}
+.day-map .day-land{fill:var(--brand);stroke:var(--brand);stroke-width:2}
+.day-options{display:grid;gap:10px}
+.daily .day-options button{display:block;min-width:0;min-height:52px;background:var(--paper);border:1px solid var(--line);border-radius:6px;color:var(--ink);overflow:hidden}
+.day-options button>span:last-child{display:block;padding:12px 8px;line-height:1.5}
+.day-pictures{grid-template-columns:repeat(3,minmax(0,1fr))}
+.day-pictures button{font-size:.88rem}
+.daily .day-options button:disabled{opacity:.67}
+.daily .day-options button.right{background:var(--accent-bg);color:var(--accent);border-color:currentColor;opacity:1;box-shadow:inset 0 -3px currentColor}
+.daily .day-options button.wrong{border-style:dashed;opacity:1}
+.day-answer{margin-top:16px;padding:18px;border-left:3px solid var(--foil);background:var(--paper);scroll-margin:12px}
+.day-answer b{color:var(--accent)}
+.day-answer p,.day-result p{margin:5px 0 12px;font-size:.93rem}
+.daily .btn{width:100%;min-height:48px;margin:6px 0 0}
+.day-result{padding-top:18px}
+.day-result article{flex-wrap:wrap;row-gap:0;background:var(--paper);border:1px solid var(--line);padding:12px;border-radius:6px;margin:10px 0}
+.day-result article>div{flex:1;min-width:0}
+.day-result article details{width:100%;font-size:.9rem;border-top:1px solid var(--line)}
+.day-result article summary{cursor:pointer;color:var(--accent);line-height:44px;font-size:.85rem}
+.day-result article>span,.day-result article>img{flex:none;width:84px;aspect-ratio:1;object-fit:cover;border-radius:4px}
+.day-result article h2{font:700 1.06rem/1.5 var(--serif)}
+.day-result article button{font-size:.85rem}
+.day-result .day-retry{margin-left:auto;background:var(--accent-bg);padding:6px 10px;border-radius:4px;flex:none}
+@media(hover:hover){
+ .day-link:hover,.daily .day-options button:enabled:hover{border-color:var(--accent)}
+}
+@media(max-width:540px){
+ .day-link{gap:12px;padding-right:12px;margin:12px 0}
+ .day-link .chapter-scene{width:70px}
+ .day-link strong{font-size:1.05rem}
+ .day-cta,.day-link small{font-size:.78rem}
+ .day-result article{gap:10px;padding:10px}
+ .day-result article>span,.day-result article>img{width:64px}
+ .day-options{gap:7px}
+ .day-pictures button>span:last-child{padding:10px 2px;font-size:.8rem}
+ .desk-shortcuts:has([data-rsaved]) button{font-size:.78rem;gap:4px}
+}
+@media(max-width:380px){
+ .day-link{gap:8px;padding-right:8px}
+ .day-link small,.day-cta{font-size:.73rem;gap:4px}
+ .day-link .chapter-scene{width:60px}
+ .day-result article>span,.day-result article>img{width:52px}
+ .desk-shortcuts:has([data-rsaved]) .tr-icon{display:none}
+}
