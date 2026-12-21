@@ -33,7 +33,7 @@ function go(p) {
 }
 
 function learn() {
-  return head('ウイスキー造りの物語', 'LEARNING PATH') + LESSONS.map((l, i) => '<button class="card chapter" data-lesson="' + i + '"><div class="thumb">' + art(l[1]) + '</div><div class="copy"><span class="num">CHAPTER ' + (i + 1) + '</span><h3>' + l[0] + '</h3></div><div class="mark">' + (state.done.includes(i) ? '済' : '›') + '</div></button>').join('');
+  return head('ウイスキー造りの物語', 'LEARNING PATH') + LESSONS.map((l, i) => '<button class="card chapter" data-lesson="' + i + '"><div class="thumb">' + chapterScene(i) + '</div><div class="copy"><span class="num">CHAPTER ' + (i + 1) + '</span><h3>' + l[0] + '</h3></div><div class="mark">' + (state.done.includes(i) ? '済' : '›') + '</div></button>').join('');
 }
 // Options are stored with the answer first; show them in a fixed, chapter-dependent order.
 const storyOrder = n => [0, 1, 2].map(k => (k + n) % 3);
@@ -95,7 +95,7 @@ function brew() {
     '<p class="note">数値はゲーム用のモデルです。</p>' + btn('data-brew-back', '‹ 前へ') + btn('data-reset-brew', '最初から造り直す') + '</div></div>';
 }
 function collection() {
-  return head('熟成庫', 'WAREHOUSE') + (state.collection.length ? '<div class="book">' + state.collection.map((w, i) => '<article class="card"><div class="badgeart">🥃</div><div class="pad"><h3>' + esc(w.name) + '</h3><p>' + PEOPLE[w.grape][1] + '</p>' + bars(w.values) + '<p>' + esc(w.mission) + (w.rating != null ? ' ・ ' + w.rating + '点' : '') + '</p>' + btn('data-recreate="' + i + '"', 'この作品を参考に造る') + '</div></article>').join('') + '</div>' : '<div class="panel">まだ作品がありません。' + btn('data-go="brew"', '蒸溜工房へ', 'primary') + '</div>');
+  return head('熟成庫', 'WAREHOUSE') + (state.collection.length ? '<div class="book">' + state.collection.map((w, i) => '<article class="card"><div class="badgeart">' + Bottle.art('single_malt', w.grape === 5 ? 'japan' : '') + '</div><div class="pad"><h3>' + esc(w.name) + '</h3><p>' + PEOPLE[w.grape][1] + '</p>' + bars(w.values) + '<p>' + esc(w.mission) + (w.rating != null ? ' ・ ' + w.rating + '点' : '') + '</p>' + btn('data-recreate="' + i + '"', 'この作品を参考に造る') + '</div></article>').join('') + '</div>' : '<div class="panel">まだ作品がありません。' + btn('data-go="brew"', '蒸溜工房へ', 'primary') + '</div>');
 }
 
 // ---------- libraries ----------
@@ -108,7 +108,7 @@ function atlas() { return head('世界のウイスキー産地', 'WHISKY ATLAS')
 function regionCards() { return '<div class="book">' + REGIONS.filter(r => r.join(' ').includes(search)).map(r => '<article class="card"><div class="pad"><span class="tag">' + r[0] + '</span><h3>' + r[1] + '</h3><p>' + r[2] + '</p><p>' + r[3] + '</p></div></article>').join('') + '</div>'; }
 function gallery() { return head('ウイスキー図鑑', 'WHISKY LIBRARY') + '<div class="search"><input id="search" placeholder="銘柄・産地" value="' + esc(search) + '">' + btn('data-favtoggle', favOnly ? '♥ 保存のみ' : '♡ 保存のみ') + '</div><div id="results">' + bottleCards() + '</div><p class="note">定番銘柄の学習用図鑑です。商品写真ではありません。すべての銘柄は「銘柄」タブのデータベースで探せます。</p>'; }
 function bottleCards() {
-  return '<div class="book">' + BOTTLES.map((w, i) => [w, i]).filter(([w, i]) => w.join(' ').includes(search) && (!favOnly || state.favorites.includes(i))).map(([w, i]) => '<article class="card"><div class="badgeart">🥃</div><div class="pad"><button class="favorite" data-fav="' + i + '">' + (state.favorites.includes(i) ? '♥' : '♡') + '</button><span class="tag">' + w[2] + '</span><h3>' + w[0] + '</h3><p>' + w[1] + '</p><p>' + w[3] + '</p></div></article>').join('') + '</div>';
+  return '<div class="book">' + BOTTLES.map((w, i) => [w, i]).filter(([w, i]) => w.join(' ').includes(search) && (!favOnly || state.favorites.includes(i))).map(([w, i]) => '<article class="card"><div class="badgeart">' + Bottle.gallery(w) + '</div><div class="pad"><button class="favorite" data-fav="' + i + '">' + (state.favorites.includes(i) ? '♥' : '♡') + '</button><span class="tag">' + w[2] + '</span><h3>' + w[0] + '</h3><p>' + w[1] + '</p><p>' + w[3] + '</p></div></article>').join('') + '</div>';
 }
 
 // ---------- quiz ----------

@@ -1,0 +1,130 @@
+/* The diary, short illustrated guides, and travel chapters are independent entrances. */
+:root {--foil:#b48a4d;--brand:#14403a;--cover:#0c211f;--desk-gold:#ffe3a5}
+:root[data-kind=wine]{--brand:#672038;--cover:#300f1a}
+:root[data-theme=light]{--bg:#faf8f2;--paper:#fffef9}
+:root[data-kind=wine][data-theme=light]{--bg:#fcf8f4;--paper:#fffefa}
+.top-in .tr-logo{letter-spacing:.05em}
+.top-in .tr-logo img{border-radius:21%}
+.top-in .tr-icon{width:21px}
+.desk-cover,.desk-postcard{position:relative;isolation:isolate;overflow:hidden;color:#fffaf0;background:var(--cover);border-radius:8px 8px 0 0;display:flex;align-items:center}
+.desk-cover{min-height:clamp(295px,43vw,438px)}
+.desk-cover>img,.desk-postcard>img,.desk-postcard:before,.desk-cover:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.desk-cover>img{object-position:43% 44%}
+.desk-cover:before,.desk-postcard:before{content:"";z-index:-1}
+.desk-cover:before{background:linear-gradient(90deg,#1009123b,transparent 55%)}
+.desk-cover>div,.desk-postcard>div{padding:clamp(22px,5vw,62px)}
+.desk-cover small,.desk-postcard small,.desk-reads small{display:block;color:var(--desk-gold);font:700 clamp(.68rem,1.35vw,.83rem)/1.5 Georgia,serif;letter-spacing:.18em}
+.desk-cover small:before{content:"";display:inline-block;width:25px;border-top:1px solid;margin:0 11px 4px 0}
+.desk-cover h1{color:#fffaf0;margin:18px 0 32px;letter-spacing:.09em;font:700 clamp(30px,4vw,48px)/1.58 var(--serif)}
+.desk-cover button,.desk-postcard button,.desk-title button,.desk-shortcuts button,.desk-small button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;min-height:44px;padding:0;color:inherit;background:transparent;font-size:.94rem;font-weight:650}
+.desk-cover button,.desk-postcard button{padding:12px 23px;background:#ffebc5;color:#362313;border-radius:5px;box-shadow:0 2px 10px #0002}
+.desk-cover button+span{font-size:.74rem;margin-left:14px;color:#fff5db}
+.desk-cover button:focus-visible,.desk-postcard button:focus-visible{outline-color:white}
+.desk-shortcuts{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-top:none;border-radius:0 0 8px 8px;padding:7px 0;background:var(--paper)}
+.desk-shortcuts button+button{border-left:1px solid var(--line)}
+.desk-shortcuts .tr-icon,.desk-reads .tr-icon{color:var(--accent)}
+.desk-title,.desk-small{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.desk-title{margin:26px 0 12px}
+.desk-title h2{font:700 clamp(1.15rem,3vw,1.54rem)/1.5 var(--serif);letter-spacing:.05em;margin:0}
+.desk-title button,.desk-small button{color:var(--accent);font-weight:600;gap:5px;font-size:.85rem}
+.desk-title .tr-icon,.desk-small .tr-icon{width:18px}
+.desk-specimens{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.4vw,18px)}
+.desk-specimens button{position:relative;overflow:hidden;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:0;box-shadow:0 2px 6px #46361408}
+.desk-specimens .sense-art{width:100%}
+.desk-specimens b{display:block;position:relative;font:700 clamp(.87rem,1.55vw,1.04rem)/1.5 var(--serif);background:var(--paper);letter-spacing:.04em;padding:10px 0}
+.desk-small{margin:6px 0 20px;font-size:.84rem;color:var(--muted)}
+.at-aroma:first-child .desk-title{margin-top:0}
+.desk-reads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.desk-reads button{color:var(--ink);display:flex;gap:clamp(10px,1.7vw,22px);align-items:center;justify-content:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:7px;overflow:hidden;text-align:left;padding:0 16px 0 0}
+.desk-reads small{font-size:.67rem;color:var(--accent);letter-spacing:.11em}
+.desk-reads b{display:block;font:700 clamp(1.04rem,1.8vw,1.28rem)/1.45 var(--serif);margin:6px 0 4px}
+.desk-reads span span{color:var(--muted);font-size:.8rem;line-height:1.6}
+.desk-reads .tr-icon{margin-left:auto;flex-shrink:0;width:19px}
+.desk-bottles,.desk-guide>.chapter-scene{width:clamp(94px,13vw,148px);flex:none;aspect-ratio:1}
+.desk-bottles{display:flex;align-items:center;justify-content:center;background:#fbefda}
+.bottle-art{display:inline-block;flex:none;width:62px;height:auto;background:#fdf4e2 url(../assets/shelf.webp) no-repeat;vertical-align:middle}
+.desk-bottles .bottle-art{width:29%;mix-blend-mode:multiply}
+.desk-bottles .bottle-art:nth-child(2){width:33%}
+.chapter-scene{display:block;aspect-ratio:1;background:url(../assets/chapters.webp) no-repeat;background-size:400% 300%;border-radius:inherit}
+.desk-reads .chapter-scene{border-radius:0}
+.desk-postcard{min-height:clamp(210px,33vw,330px)}
+.desk-postcard>img{object-position:62% 24%}
+.desk-postcard:before{background:linear-gradient(90deg,#201611e8,#2e1c1275 46%,transparent 75%)}
+.desk-postcard h3{font-size:clamp(1.15rem,3vw,2.2rem);margin:12px 0}
+.desk-postcard p{font-size:.93rem;line-height:1.82;margin:0 0 18px}
+.desk-postcard button{padding:8px 18px;font-size:.88rem}
+.desk-postcard .tr-icon{width:18px}
+.fg-sheet>.chapter-scene{float:right;width:clamp(68px,13vw,110px);margin:0 0 12px 12px;border-radius:4px}
+.fg-sheet .fg-tabs{clear:both}
+.wrap .brand-row{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px}
+.brand-row>.bottle-art{width:100%;border-radius:5px}
+.brand-row .bmain{overflow-wrap:anywhere}
+.brand-row .btn{margin:0}
+.wrap .brand-row .grapes{color:var(--accent)}
+.wrap .badgeart{background:#fcf2dd;height:164px}
+.badgeart .bottle-art{width:48px;mix-blend-mode:multiply}
+.wrap .diary-tabs{gap:0;border-bottom:1px solid var(--line)}
+.wrap .diary-tabs .btn,.wrap .diary-tabs .btn:not(.primary){border:0;border-bottom:3px solid transparent;border-radius:0;background:none;box-shadow:none;color:var(--muted)}
+.wrap .diary-tabs .btn.primary{border-color:var(--accent);color:var(--accent);font-weight:700}
+[data-theme=dark] .wrap a{color:var(--accent)}
+[data-theme=dark] .wrap .card :is(.mark,.num){color:var(--accent)}
+[data-theme=dark] .wrap .rally-sum div{background:var(--paper)}
+[data-theme=dark] .wrap .rally-sum b{color:var(--accent)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .desk-specimens .sense-art{transition:transform .3s ease}
+ .desk-specimens button:hover .sense-art{transform:scale(1.06)}
+ .desk-specimens button:hover,.desk-reads button:hover{border-color:var(--foil)}
+ .desk-shortcuts button:hover,.desk-title button:hover,.desk-small button:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+ .desk-cover button:hover,.desk-postcard button:hover{background:#fff8e8}
+}
+@media(max-width:780px){
+ .desk-reads{grid-template-columns:1fr;gap:10px}
+ .desk-bottles,.desk-guide>.chapter-scene{width:100px}
+}
+@media(max-width:650px){
+ .desk-cover{min-height:clamp(223px,61vw,308px)}
+ .desk-cover>div,.desk-postcard>div{padding:clamp(15px,4.6vw,26px)}
+ .desk-cover>img{object-position:30% center}
+ .desk-cover h1{font-size:clamp(1.29rem,5.6vw,2.08rem);margin:12px 0 18px;letter-spacing:.035em;text-shadow:0 1px 5px #210a15}
+ .desk-cover small,.desk-postcard small{font-size:clamp(.54rem,2.3vw,.71rem);letter-spacing:.13em}
+ .desk-cover small:before{width:14px;margin:0 6px 3px 0}
+ .desk-cover button,.desk-postcard button{font-size:.85rem;padding:9px 13px;gap:6px}
+ .desk-cover button+span{margin-left:8px;font-size:.66rem;text-shadow:0 0 4px #150708}
+ .desk-cover button .tr-icon,.desk-shortcuts .tr-icon{width:18px}
+ .desk-shortcuts{padding:3px 0}
+ .desk-shortcuts button{gap:6px;font-size:.85rem}
+ .desk-title{margin:16px 0 8px}
+ .desk-title h2{letter-spacing:.02em}
+ .desk-specimens{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .desk-specimens b{font-size:.87rem;padding:6px 0}
+ .desk-small,.desk-small button,.desk-title button{font-size:.78rem}
+ .desk-small{margin:0 0 10px}
+ .desk-postcard>img{object-position:70% 23%}
+ .desk-postcard p{font-size:.76rem}
+ .desk-postcard:before{background:linear-gradient(90deg,#1f110ede,#23130c85 48%,transparent 86%)}
+ .desk-reads button{padding-right:10px}
+ .desk-reads span span{font-size:.75rem}
+ .desk-reads b{margin:3px 0 0}
+ .wrap .brand-row{grid-template-columns:54px minmax(0,1fr);gap:10px 12px;align-items:center;padding:12px}
+ .brand-row .btn{grid-column:1 / -1}
+ .brand-row h3{font-size:1rem}
+}
+@media(max-width:365px){
+ .desk-cover button+span{display:block;margin:5px 0 0}
+ .desk-bottles,.desk-guide>.chapter-scene{width:82px}
+ .desk-reads b{font-size:.94rem}
+ .desk-reads small{font-size:.58rem}
+ .desk-shortcuts button,.desk-small,.desk-small button{font-size:.73rem}
+ .desk-shortcuts button{gap:3px}
+ .desk-title h2{font-size:1.03rem}
+}
+.desk-bottles .bottle-art,.badgeart .bottle-art{filter:brightness(1.08) contrast(1.04)}
+.wrap .search.catalogue-search{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+.wrap .catalogue-search :is(input,select){width:100%;min-height:46px;border-radius:6px}
+@media(max-width:720px){
+ .wrap .search.catalogue-search{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catalogue-search input{grid-column:1/-1}
+}
+@media(max-width:540px){
+ .jr-record .rec-actions [data-rrepeat]{flex-basis:100%;background:var(--accent-bg)!important}
+}

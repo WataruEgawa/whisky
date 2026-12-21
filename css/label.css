@@ -1,0 +1,43 @@
+/* A miniature label beside its reading. Keep the printed sheet ivory in both themes. */
+.label-guide{max-width:940px;margin:auto}
+.label-guide .section{margin-top:0}
+.lg-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:var(--paper);border-radius:5px}
+.lg-switch button{border:0;min-height:46px;font:600 clamp(.78rem,3.55vw,1rem)/1.5 var(--sans);background:none;padding:6px 2px;overflow-wrap:anywhere}
+.lg-switch button+button{border-left:1px solid var(--line)}
+.lg-switch [aria-pressed=true]{color:#fffaf0;background:var(--brand)}
+.lg-instruction,.lg-refs{font-size:.84rem;color:var(--muted);line-height:1.7;margin:12px 0}
+.lg-spread{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:5px}
+.lg-print{display:grid;grid-template-columns:26% minmax(0,1fr);gap:4%;align-self:stretch;align-items:center;background:linear-gradient(140deg,#fff7e6,#efdfbf);padding:clamp(12px,2.4vw,25px);border-radius:4px}
+.lg-print .bottle-art{display:block;width:auto;height:clamp(180px,55vw,260px);max-width:100%;justify-self:center;filter:brightness(1.09) contrast(1.04);mix-blend-mode:multiply}
+.lg-label{position:relative;background:#fffaf0;color:var(--brand);text-align:center;border:1px solid #b79b60;outline:1px solid #dcc28d;outline-offset:-6px;padding:14px 11px;box-shadow:1px 4px 8px #62452426}
+.lg-label small,#lg-reading small{display:block;letter-spacing:.14em;font:bold .68rem/1.6 Georgia,serif}
+.lg-label small{color:#7b5724;margin:3px 0}
+.lg-label button{display:grid;align-items:center;grid-template-columns:21px 1fr;column-gap:5px;min-height:46px;width:100%;background:none;border:0;padding:6px 3px;font:600 clamp(.94rem,3.85vw,1.13rem)/1.24 Georgia,serif}
+.lg-label button+button{border-top:1px solid #bda77788}
+.lg-label button span{border:1px solid currentColor;border-radius:50%;font:500 .76rem/19px Georgia,serif}
+.lg-label [aria-pressed=true]{background:var(--brand);color:#fffae9}
+.lg-label button:focus-visible{outline-color:#8b5b10}
+#lg-reading{padding:clamp(15px,2.5vw,28px);min-width:0}
+#lg-reading small,#lg-reading summary,.lg-tip strong,.lg-refs a{color:var(--accent)}
+#lg-reading small span{font:600 .78rem/1.55 var(--sans);letter-spacing:.025em}
+#lg-reading h2{margin:5px 0;font-size:clamp(1.07rem,3.4vw,1.37rem);line-height:1.45;letter-spacing:.015em}
+#lg-reading p,.lg-tip{line-height:1.78;font-size:.94rem;margin:0}
+#lg-reading details{margin:3px 0 5px}
+#lg-reading summary{cursor:pointer;font-weight:600;font-size:.9rem;min-height:44px;line-height:1.5;padding:11px 0}
+#lg-reading details p{margin-bottom:12px}
+.lg-tip{font-size:.88rem;border-left:2px solid var(--gold,#b68d56);padding-left:12px}
+.lg-tip strong{display:block;font-size:.82rem}
+.lg-actions{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}
+.lg-actions .btn{margin:0;padding-inline:10px;font-size:.9rem}
+.lg-refs a{display:inline-block;padding-block:6px}
+@media(max-width:740px){
+ .lg-spread{grid-template-columns:1fr}
+ .lg-print{padding:12px max(12px,calc((100% - 380px)/2))}
+ .lg-label{padding-block:9px}
+ .lg-actions .btn{flex:1 0 auto}
+}
+@media(max-width:365px){
+ .lg-switch button{font-size:.74rem}
+ .lg-print{grid-template-columns:22% minmax(0,1fr);gap:3%;padding:9px}
+ .lg-print .bottle-art{height:152px}
+}

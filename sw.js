@@ -1,9 +1,12 @@
 /* Static assets only. Change the revision whenever the offline file list changes. */
 const scopeURL = self.registration.scope;
 const prefix = 'atelier-whisky:' + scopeURL + ':';
-const revision = prefix + '1';
+const revision = prefix + '2';
 const files = [
   './', 'manifest.webmanifest', 'assets/icon.png', 'assets/journey.webp',
+  'assets/desk.webp', 'assets/aroma.webp', 'assets/shelf.webp', 'assets/chapters.webp',
+  'css/desk.css', 'css/senses.css', 'css/label.css',
+  'js/bottle.js', 'js/senses.js', 'js/label.js',
   'css/atelier.css', 'css/rally.css', 'css/journal.css', 'css/journey.css',
   'css/settings.css', 'css/fieldguide.css', 'css/travel.css',
   'data/geo.js', 'data/journey.js', 'data/catalog.js', 'data/maps.js',

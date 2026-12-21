@@ -145,7 +145,7 @@
     const i = selected;
     return '<section class="fg">' + btn('data-go="learn"', '‹ 物語の章一覧', 'secondary') +
       '<div class="fg-head"><h2>見学のしおり</h2><span>応用合格 ' + completed + ' / ' + pages.length + '</span></div>' +
-      '<div class="fg-spread"><article class="fg-sheet"><small>CHAPTER ' + number(i) + '</small><h2>' + LESSONS[i][0] + '</h2>' +
+      '<div class="fg-spread"><article class="fg-sheet">' + chapterScene(i) + '<small>CHAPTER ' + number(i) + '</small><h2>' + LESSONS[i][0] + '</h2>' +
       diagram(pages[i]) + question(i) + '</article>' +
       '<div class="fg-notes"><h3>修了した章のメモ　' + learned + ' / ' + pages.length + '</h3>' +
       (learned ? pages.map((row, j) => !done(j) ? '' :

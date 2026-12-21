@@ -4,6 +4,8 @@
   'use strict';
   const wine = !!window.WINE_GEO;
   const icons = {
+    find: 'M17 17l5 5M19 10.5A8.5 8.5 0 112 10.5a8.5 8.5 0 0117 0',
+    book: 'M6 2h14v20H6a3 3 0 01-3-3V5a3 3 0 013-3zM3 19c0-2 1-3 3-3h14M8 6h7M8 10h5',
     home: 'M3 10 12 3l9 7v11h-7v-7h-4v7H3Z',
     map: 'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6 3V5',
     passport: 'M5 10h14l2 5v3H3v-3zM5 21h14M10 10c1-3-2-3-2-5a4 4 0 018 0c0 2-3 2-2 5',
@@ -50,41 +52,96 @@
       tile('quiz', '学習クイズ', '全' + QUESTIONS.length + '問・苦手を復習') +
       tile('brew', workshop, state.draft ? '続きから造る' : '自分だけの作品を造る') + '</div>';
   }
-  function desk() {
+  // The same art is used in the chapter list and the field notebook.
+  window.chapterScene = i => '<span class="chapter-scene" aria-hidden="true" style="background-position:' +
+    ((i % 4) * 100 / 3) + '% ' + (Math.floor(i / 4) * 50) + '%"></span>';
+
+  function aromaIndex() {
+    const progress = Senses.progress();
+    return `<section class="at-aroma" aria-label="香り図鑑">
+      <div class="desk-title"><h2>絵でひらく香り図鑑</h2>
+        <button data-go="senses">一覧${icon('next')}</button>
+      </div>
+      <div class="desk-specimens">${Senses.labels.map((name,i) =>
+        `<button data-aroma="${i}">${Senses.art(i)}<b>${name}</b></button>`).join('')}
+      </div>
+      <div class="desk-small"><span>${progress.done ? '正解した問題　' + progress.done + ' / ' + progress.total : '気になる香りを選んでみよう'}</span>
+        <button data-aroma="${progress.review ? 'review' : 'quiz'}">${icon('quiz')}${progress.review ? '苦手を復習' : '香りクイズ 3問'}</button>
+      </div>
+    </section>`;
+  }
+  function readingRoom() {
+    return `<div class="desk-reads">
+      <button class="desk-label" data-go="label">
+        <span class="desk-bottles">${(wine ? ['red','white','sparkling'] : ['single_malt','pot_still','bourbon']).map(t => Bottle.art(t)).join('')}</span>
+        <span><small>READ THE LABEL</small><b>ラベルの読み方</b><span>${wine ? '産地・収穫年・品種' : '熟成年数・樽・度数'}を読み解く</span></span>${icon('next')}
+      </button>
+      <button class="desk-guide" data-go="varieties">${chapterScene(wine ? 0 : 6)}
+        <span><small>${wine ? 'GRAPE VARIETIES' : 'STYLES & CASKS'}</small><b>${wine ? 'ブドウ品種図鑑' : '種類と樽の図鑑'}</b>
+        <span>${wine ? '房と葉の絵から品種の特徴を知る' : '製法や熟成による香味の違いを知る'}</span></span>${icon('next')}
+      </button>
+    </div>`;
+  }
+
+  function cover() {
+    const count = state.adult === true && Array.isArray(state.records) ? state.records.length : 0;
+    const learner = state.adult === false;
+    return `<section class="desk-cover">
+      <img src="assets/desk.webp" fetchpriority="high" alt="">
+      <div><small>${wine ? 'WINE' : 'WHISKY'}　/　${learner ? 'FIELD GUIDE' : 'TASTING NOTES'}</small>
+      <h1>${learner ? '香りと産地を、<br>絵でたどる。' : '一杯の記憶を、<br>自分の言葉で。'}</h1>
+      ${learner ? `<button data-go="senses">${icon('guide')}香り図鑑を開く</button>`
+        : `<button data-rquick>${icon('log')}一杯を記録</button><span>20歳以上</span>`}
+      </div>
+    </section>
+    <div class="desk-shortcuts">${learner ?
+      `<button data-go="learn">${icon('learn')}物語を読む</button><button data-go="map">${icon('map')}産地を巡る</button>` :
+      `<button data-go="db">${icon('find')}銘柄を探す</button>
+      <button data-go="log">${icon('book')}日記を開く${count ? '〈' + count + '〉' : ''}</button>`}
+    </div>`;
+  }
+
+  function voyage() {
     const s = journeyStats();
-    const summary = (to, value, total, name) => '<button data-go="' + to + '"><strong>' + value +
-      '</strong> / ' + total + '<small>' + name + '</small></button>';
-    return '<section class="tr-hero"><img src="assets/journey.webp" alt="" fetchpriority="high"><div>' +
-      '<span>' + (wine ? 'WINE' : 'WHISKY') + '　/　WORLD ATLAS</span>' +
-      '<h1>' + (wine ? '葡萄畑をめぐる旅' : '蒸溜所をめぐる旅') + '</h1>' +
-      '<p>世界' + s.countryTotal + 'か国の風土を学び、スタンプを集めよう。</p>' +
-      '<button data-journey-next>' + (s.next ? (s.learned ? '次は ' : '') + esc(s.next.replace(/（.*?）/g, '')) + 'へ' : 'スタンプ帳を見る') + icon('next') +
-      '</button></div></section><section class="tr-stats" aria-label="旅の記録">' +
-      summary('map',s.countries,s.countryTotal,'訪れた国') + summary('passport',s.learned,s.total,'学習スタンプ') +
-      summary('passport',s.badges,s.badgeTotal,'旅の称号') + '</section>' +
-      '<p class="tr-help">産地の小テストに正解するとスタンプを獲得。飲酒は不要です。</p>' +
-      '<div class="tr-main"><button data-go="map">' + icon('map') + '世界地図を開く</button><button data-go="passport">' + icon('passport') + 'スタンプ帳</button></div>' +
-      head(label + '造りを学ぶ', 'ATELIER') + progress() + studyActions() +
-      head('旅の図鑑', 'LIBRARY') +
-      '<div class="tr-links">' + [['regions','産地を比較'], ['varieties',wine ? '品種図鑑' : '種類と樽'], ['collection',wine ? '作品棚' : '熟成庫']].map(([to, t]) => btn('data-go="' + to + '"',t)).join('') + '</div>' +
-      head('アトリエの仲間','GUIDES') + '<div class="tr-people">' +
+    const dest = s.next ? esc(s.next.replace(/（.*?）/g, '')) + 'へ' : 'スタンプ帳を見る';
+    return `<section class="desk-voyage">
+      <div class="desk-title"><h2>世界の産地を巡る</h2><button data-go="map">世界地図${icon('next')}</button></div>
+      <div class="desk-postcard">
+        <img src="assets/journey.webp" loading="lazy" alt="">
+        <div><small>WORLD ATLAS</small>
+        <h3>${wine ? '葡萄畑' : '蒸溜所'}をめぐる旅</h3>
+        <p>世界${s.countryTotal}か国、${s.total}地点。<br>クイズに答えてスタンプを集めよう。</p>
+        <button data-journey-next>${dest}${icon('next')}</button></div>
+      </div>
+      <div class="desk-shortcuts">
+        <button data-go="passport">${icon('passport')}スタンプ帳　${s.learned} / ${s.total}</button>
+        <button data-go="regions">${icon('map')}産地を比べる</button>
+      </div>
+    </section>`;
+  }
+
+  function desk() {
+    return cover() + aromaIndex() + readingRoom() + voyage() +
+      '<div class="desk-title"><h2>' + label + '造りを学ぶ</h2><button data-go="learn">全12章' + icon('next') + '</button></div>' +
+      progress() + studyActions() +
+      '<div class="desk-title"><h2>アトリエの仲間</h2><button data-go="collection">' + (wine ? '作品棚' : '熟成庫') + icon('next') + '</button></div>' +
+      '<div class="tr-people">' +
       PEOPLE.map((p,i) => '<button data-person="' + i + '">' + art(i) + '<b>' + p[0] + '</b><small>' + p[1] + '</small></button>').join('') + '</div>' +
-      head('銘柄と日記','20歳以上') + '<div class="tr-study">' +
-      tile('db','銘柄を探す','国やタイプで検索') + tile('log','わたしの日記','味わいと場所を記録') + '</div>' +
       '<div class="tr-foot">' + btn('data-go="gallery"',label + '図鑑') + btn('data-go="settings"','設定・バックアップ') +
       '<a href="https://kagilegames.vercel.app/">Kagile Games に戻る</a></div>' +
-      '<p class="note">20歳未満の飲酒は禁止されています。物語の登場人物は架空です。工房は学習用のシミュレーションです。</p>';
+      '<p class="note">飲酒せずにすべての学習を楽しめます。20歳未満の飲酒は禁止されています。物語の登場人物は架空です。工房は学習用のシミュレーションです。</p>';
   }
   window.renderTravel = () => {
     document.body.classList.toggle('story-mode', page === 'story');
     const active = page === 'passport' ? page : ['db','record','gallery'].includes(page) ? 'log' :
-      ['guide','quiz','person','varieties','regions','brew','collection','story'].includes(page) ? 'learn' : RALLY_TAB[page] || page;
+      ['senses','label','guide','quiz','person','varieties','regions','brew','collection','story'].includes(page) ? 'learn' : RALLY_TAB[page] || page;
     nav.innerHTML = tabs.map(([to, name]) => '<button data-go="' + to + '"' +
       (active === to ? ' class="active" aria-current="page"' : '') + '>' + icon(to) + name + '</button>').join('');
-    const pages = { home: desk, learn: () => progress() + studyActions() + learn(), story, person, brew, collection, regions: atlas,
+    const pages = { home: desk, senses: Senses.page, label: LabelGuide.page,
+      learn: () => aromaIndex() + readingRoom() + head(label + '造りを学ぶ', 'ATELIER') + progress() + studyActions() + learn(), story, person, brew, collection, regions: atlas,
       gallery: () => state.adult === true ? gallery() : journeyAgeGate(), quiz, varieties, guide: fieldGuide, settings: atelierSettings, ...RALLY_PAGES };
     const diaryLinks = ['log', 'db', 'gallery'].includes(page) && state.adult === true ?
-      '<div class="tr-links">' + [['log','日記'],['db','銘柄検索'],['gallery','図鑑']].map(([to,name]) => btn('data-go="' + to + '"',name,page === to ? 'primary' : '')).join('') + '</div>' : '';
+      '<div class="tr-links diary-tabs">' + [['log','日記'],['db','銘柄検索'],['gallery','図鑑']].map(([to,name]) => btn('data-go="' + to + '"',name,page === to ? 'primary' : '')).join('') + '</div>' : '';
     app.innerHTML = diaryLinks + (pages[page] || desk)();
   };
   if ('serviceWorker' in navigator) window.addEventListener('load', () => {
