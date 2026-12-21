@@ -1,0 +1,15 @@
+/* Device preferences and progress card */
+.at-prefs{max-width:760px;margin-inline:auto;display:grid;gap:16px}
+.at-prefs .panel{margin:0;padding:clamp(16px,3vw,26px);color:var(--ink);border:1px solid var(--line);background:var(--paper)}
+.at-prefs h3{margin:0 0 12px;font-size:1.05rem}
+.at-prefs p{font-size:.89rem;line-height:1.8;color:var(--muted);margin:8px 0 16px}
+.at-pref-actions{display:flex;flex-wrap:wrap;gap:8px}
+.at-prefs .btn{margin:0;flex:1 1 124px;min-height:46px;font-size:.9rem;line-height:1.4}
+.at-prefs .btn:not(.primary){background:transparent;color:var(--ink);border:1px solid var(--line)}
+.at-prefs .btn:disabled{opacity:.52;cursor:default}
+.at-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.at-themes .btn{padding-inline:3px;font-size:clamp(12px,3.7vw,15px)}
+.at-themes .btn[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+.at-prefs .at-pref-warning{color:var(--ink);font-weight:600;line-height:1.7;margin-bottom:0}
+.at-prefs .at-pref-warning{border-inline-start:3px solid var(--accent);padding-inline:12px}
+.at-card-toast{position:fixed;bottom:calc(98px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:50;width:max-content;max-width:90vw;padding:12px 18px;border:1px solid var(--line);border-radius:12px;background:var(--ink);color:var(--paper);box-shadow:0 6px 20px #0002;font-size:.9rem;pointer-events:none}

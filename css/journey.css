@@ -1,0 +1,56 @@
+/* Regional study cards and the stamp book use the host app's colour tokens. */
+.journey-reading,.journey-sheet,.journey-weekly{
+  margin:16px 0;padding:clamp(16px,3vw,28px);
+  border:1px solid var(--line);border-radius:16px;
+  background:color-mix(in srgb,var(--paper) 97%,var(--ink));color:var(--ink);
+}
+.journey-reading{border-top:3px solid var(--accent);box-shadow:0 6px 22px #32240f0a}
+.journey-heading,.journey-sheet h3{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.journey-heading h2{margin:4px 0;font-size:clamp(1.3rem,4.8vw,2.1rem);letter-spacing:.04em}
+.journey-reading p{font-size:1rem;line-height:1.9;margin:14px 0}
+.journey-reading small,.journey-sheet small,.journey-weekly>small{
+  color:var(--muted);display:block;font:500 .8rem/1.6 "Hiragino Sans","Yu Gothic",sans-serif;
+}
+.journey-mark,.journey-seal {
+  display:grid;align-content:center;justify-items:center;
+  border:1px dashed var(--muted);color:var(--muted);
+  background:transparent;line-height:1.4;text-align:center;
+}
+.journey-mark{flex:0 0 70px;height:70px;border-radius:50%;font-size:14px;letter-spacing:.06em;transform:rotate(-9deg)}
+.journey-seal{border-radius:10px;gap:4px;min-height:76px;font-size:.9rem;font-weight:700;padding:8px}
+.journey-seal small{font-size:.7rem;color:inherit}
+.journey-mark.earned,.journey-seal.earned {
+  border:3px double var(--accent);color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 6%,transparent);
+}
+.journey-mark.earned{border-width:5px;animation:stampin .4s ease-out}
+.journey-sheet h3{margin:0 0 10px;font-size:1.05rem}
+.journey-sheet>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(114px,46%),1fr));gap:8px}
+.journey-weekly{padding:12px;border:1px solid var(--accent)}
+.journey-weekly>small{color:var(--accent);font-weight:700;margin:0 0 8px 3px}
+.journey-weekly .brand-row{margin:0}
+.journey-test{border-top:1px dashed var(--line);padding-top:16px;scroll-margin-block:84px calc(112px + env(safe-area-inset-bottom))}
+.journey-test h3{font-size:1.08rem;margin:0 0 12px;line-height:1.6}
+.journey-correct,.journey-complete,.rally-sum b{color:var(--accent);font-weight:bold}
+.journey-options{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:10px}
+.journey-options button{
+  background:var(--paper);color:var(--ink);border:1px solid var(--line);
+  min-height:48px;font-size:.93rem;font-weight:600;padding:10px;border-radius:10px;
+}
+.journey-options button.miss{color:var(--accent);border-color:currentColor}
+.journey-options button.miss::before{content:"×  "}
+.journey-options button:active,.journey-seal:active {background:var(--accent);color:var(--paper)}
+.badges .badge{color:var(--muted);background:transparent;border-color:var(--line);border-radius:10px}
+.badges .badge.on{color:var(--ink);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--paper))}
+.badges .badge.on b{color:var(--accent)}
+.badges .badge small{display:block;margin-top:4px;font-size:.77rem}
+.rally-sum div{background:transparent;border-radius:10px}
+.country-card,.area-card,.brand-row .bmain{overflow-wrap:anywhere}
+.area-card small{padding-right:20px}
+.country-card b,.area-card b{letter-spacing:.01em;font-size:.98rem}
+@media(max-width:640px){
+  .journey-options{grid-template-columns:1fr}
+  .badges{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .journey-reading .actions .btn{flex:auto}
+}
+@media(prefers-reduced-motion:reduce){.journey-mark.earned{animation:none}}
