@@ -134,6 +134,7 @@
       '<a href="https://kagilegames.vercel.app/">Kagile Games に戻る</a></div>' +
       '<p class="note">飲酒せずにすべての学習を楽しめます。20歳未満の飲酒は禁止されています。物語の登場人物は架空です。工房は学習用のシミュレーションです。</p>';
   }
+  let playCounted = false;
   window.renderTravel = () => {
     document.body.classList.toggle('story-mode', page === 'story');
     const active = page === 'passport' ? page : ['db','record','gallery'].includes(page) ? 'log' :
@@ -146,6 +147,13 @@
     const diaryLinks = ['log', 'db', 'gallery'].includes(page) && state.adult === true ?
       '<div class="tr-links diary-tabs">' + [['log','日記'],['db','銘柄検索'],['gallery','図鑑']].map(([to,name]) => btn('data-go="' + to + '"',name,page === to ? 'primary' : '')).join('') + '</div>' : '';
     app.innerHTML = diaryLinks + (pages[page] || desk)();
+    // Count only the first play in this page, without cookies, paths or save data.
+    if (!playCounted && ['map', 'learn', 'passport', 'log'].includes(active) && window.location?.origin === 'https://whisky-nu.vercel.app') {
+      playCounted = true;
+      window.fetch?.('https://kagilegames.vercel.app/api/plays', {
+        method: 'POST', credentials: 'omit', referrerPolicy: 'origin', keepalive: true
+      }).catch(() => {});
+    }
   };
   if ('serviceWorker' in navigator) window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
